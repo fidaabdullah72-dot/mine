@@ -4,7 +4,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 
 # Edit these
 SITE = {
-    "name": "Your Name",
+    "name": "Abdullah",
     "role": "AI video editor & filmmaker",
     "email": "hello@yourdomain.com",
     "whatsapp": "+1 000 000 0000",
