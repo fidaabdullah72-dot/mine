@@ -14,26 +14,30 @@ SITE = {
 
 # The three big cards in the first video section, left to right
 FEATURED = [
-    ("ugc", "UGC ad", "ugc8", "Peptide Product Page", "1GARq4A8KReVBNdfQc_bLYZ-x5SfNYCX0"),
-    ("food", "Food & beverage", "food3", "Freshly Juiced", "13epo37xG_j9npBmPZytQDIl1j7r96Z6A"),
-    ("story", "Animated short", "st3", "The Street Cart", "1ThOb3KDjZ3hMHPiQ1kkxKS2xjtKlbR7x"),
+    ("ugc", "UGC ad", "ugc6", "Prentiss Services", "1b0F6Srcmoi70NJP5YGTbk0rJqS_yGVrl"),
+    ("prod", "3D product launch", "d3d1", "Card Box Reveal", "1rJmZgo9IVyzcRc1JRPmGPsnDZLq7iHRm"),
+    ("food", "Food edit", "food4", "Fire Chicken", "1Nk3K0C9B8kyN6kUk3Ejjczks29BUUpvL"),
 ]
 WORK = [
+    ("event", "Event film", "wed1", "The Gold Night", "1ZEKVx2QPe2EW1SB-Lrsnh1gSivHqoS4F"),
+    ("sport", "Sports edit", "sport1", "5v2 Rondo", "1XWLpLTINI446x1Gc7_hiO-1yirS7u9kw"),
+    ("sport", "Viral clip", "clip1", "Speed vs Bolt", "1fkOMp6HlYjwBBLaqYcLXNYCPJbc_17AY"),
     ("ugc", "UGC ad", "ugc4", "Street Interview", "1QmWD4DI38_s8iMABhe5yQTuMUzu2KdFp"),
-    ("prod", "Product launch", "d3d1", "Card Box Reveal", "1rJmZgo9IVyzcRc1JRPmGPsnDZLq7iHRm"),
     ("cine", "Cinematic AI", "gta1", "Vice Heist", "1nktR7i-IB6-YsfNhQiKFW7EWtBqNgei-"),
     ("story", "Animated short", "st1", "The Proposal", "169y5rsYbHK6vcF1ddHExMtsiGVby69Hs"),
     ("ugc", "UGC ad", "ugc1", "Creator App Demo", "1qMG9PP6dsIjxVYsqy50yjTFV0cGDwwtY"),
     ("food", "Food & beverage", "food1", "Caprese Croissant", "1g6aYIA-9fxZkRavl9TNpTHOPcfCLTBTH"),
     ("prod", "SaaS launch", "saas2", "CardLedger Launch", "1iRmDT5CPUttWXfeIYoAKJ1Xe5mCdOhOB"),
-    ("ugc", "UGC ad", "ugc6", "Prentiss Services", "1b0F6Srcmoi70NJP5YGTbk0rJqS_yGVrl"),
     ("cine", "Cinematic AI", "gta4", "The Chase", "16R3uvjYXBebFuyndDp8oXgKMtyVH9W3z"),
     ("food", "Food & beverage", "prev1", "Let's Roll", "1oU4yBrwXb7VgU3CIoIBfydkzrMQroU-n"),
     ("cine", "Cinematic AI", "gta2", "The Yacht Job", "1OOAzTXI6GvhsnBRk2bBTgzEbyIEWOMtU"),
-    ("food", "Food & beverage", "food4", "Fire Chicken", "1Nk3K0C9B8kyN6kUk3Ejjczks29BUUpvL"),
+    ("ugc", "UGC ad", "ugc8", "Peptide Product Page", "1GARq4A8KReVBNdfQc_bLYZ-x5SfNYCX0"),
+    ("food", "Food & beverage", "food3", "Freshly Juiced", "13epo37xG_j9npBmPZytQDIl1j7r96Z6A"),
+    ("story", "Animated short", "st3", "The Street Cart", "1ThOb3KDjZ3hMHPiQ1kkxKS2xjtKlbR7x"),
 ]
+WIDE = {"wed1"}  # 16:9 videos, opened in a wide player
 STRIP = ["gta1", "ugc4", "food3", "d3d1", "st1", "gta4", "ugc6", "food1", "prev1", "st3", "ugc1", "food4", "saas2", "ugc8", "gta2"]
-FILTERS = [("all", "All"), ("ugc", "UGC ads"), ("prod", "Product & SaaS"), ("food", "Food"), ("cine", "Cinematic AI"), ("story", "Animation")]
+FILTERS = [("all", "All"), ("ugc", "UGC ads"), ("prod", "Product & SaaS"), ("food", "Food"), ("cine", "Cinematic AI"), ("story", "Animation"), ("sport", "Sports & clips"), ("event", "Events")]
 SERVICES = [
     ("UGC ads", "AI creators who talk, demo and react like real customers. Strong first-second hooks, burned-in captions, cut for Meta and TikTok."),
     ("Cinematic AI", "Story-led sequences with real camera language. Brand films that play like a trailer."),
@@ -58,7 +62,7 @@ def pic(p, sizes, lazy=True):
 CARD = "(max-width:640px) 50vw, (max-width:1000px) 34vw, 420px"
 
 def card(cat, tag, p, t, i, cls="w"):
-    return (f'<li class="{cls}" data-c="{cat}"><button class="v" data-id="{i}" data-t="{e(t)}" aria-label="Play {e(t)}">'
+    return (f'<li class="{cls}" data-c="{cat}"><button class="v" data-id="{i}" data-t="{e(t)}"{' data-wide="1"' if p in WIDE else ""} aria-label="Play {e(t)}">'
             f'<span class="m">{pic(p, CARD)}<span class="pl">Play</span></span>'
             f'<span class="cap"><span>{e(t)}</span><span class="mu">{e(tag)}</span></span></button></li>')
 
@@ -80,7 +84,7 @@ rep = {
     "__WALL__": "".join('<div class="col">' + "".join(pic(p, "250px", False) for p in (STRIP[c*3:] + STRIP[:c*3])[:6] * 2) + '</div>' for c in range(5)),
     "__MQ__": "".join(f'<span class="disp">{x}</span>' for x in ["UGC ads", "Cinematic AI", "Product launches", "Food reels", "Animated shorts"] * 2),
     "__SERIES__": "".join(card(*w, "w s") for w in FEATURED),
-    "__FILTERS__": "".join(f'<button data-f="{f}" aria-pressed="{str(f == "all").lower()}">{n}<sup>{counts[f]}</sup></button>' for f, n in FILTERS),
+    "__FILTERS__": "".join(f'<button data-f="{f}" aria-pressed="{str(f == "all").lower()}">{e(n)}<sup>{counts[f]}</sup></button>' for f, n in FILTERS),
     "__WORK__": "".join(card(*w) for w in WORK),
     "__SERVICES__": "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in SERVICES),
     "__STEPS__": "".join(f'<li><span class="mu">{n}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for n, (a, b) in enumerate(STEPS, 1)),
