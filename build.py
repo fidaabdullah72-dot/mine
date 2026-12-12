@@ -2,14 +2,14 @@ import html, json, os
 e = html.escape
 D = os.path.dirname(os.path.abspath(__file__))
 
-# Edit these
+# Edit these. Leave instagram or booking empty ("") to hide it on the site.
 SITE = {
     "name": "Abdullah",
     "role": "AI video editor & filmmaker",
-    "email": "hello@yourdomain.com",
-    "whatsapp": "+1 000 000 0000",
-    "instagram": "@yourhandle",
-    "booking": "https://calendly.com/yourname",
+    "email": "abdullahfida645@gmail.com",
+    "whatsapp": "+92 307 4972166",
+    "instagram": "",
+    "booking": "",
 }
 
 SERIES = [
@@ -61,11 +61,21 @@ def card(cat, tag, p, t, i, cls="w"):
             f'<span class="m">{pic(p, CARD)}<span class="pl">Play</span></span>'
             f'<span class="cap"><span>{e(t)}</span><span class="mu">{e(tag)}</span></span></button></li>')
 
+def contacts():
+    ext = 'target="_blank" rel="noopener"'
+    digits = "".join(c for c in SITE["whatsapp"] if c.isdigit())
+    rows = [("Email", f'mailto:{SITE["email"]}', SITE["email"], ""), ("WhatsApp", f"https://wa.me/{digits}", SITE["whatsapp"], ext)]
+    if SITE["instagram"]:
+        rows.append(("Instagram", "https://instagram.com/" + SITE["instagram"].lstrip("@"), SITE["instagram"], ext))
+    if SITE["booking"]:
+        rows.append(("Book a call", SITE["booking"], "15-minute intro", ext))
+    return "".join(f'<div><span>{a}</span><a class="u" href="{e(h)}" {x}>{e(t)}</a></div>' for a, h, t, x in rows)
+
 counts = {f: (len(WORK) if f == "all" else sum(1 for w in WORK if w[0] == f)) for f, _ in FILTERS}
 html_out = open(os.path.join(D, "template.html")).read()
 rep = {
     "__NAME__": e(SITE["name"]), "__ROLE__": e(SITE["role"]), "__EMAIL__": e(SITE["email"]),
-    "__WA__": e(SITE["whatsapp"]), "__IG__": e(SITE["instagram"]), "__BOOK__": e(SITE["booking"]),
+    "__CONTACTS__": contacts(),
     "__WALL__": "".join('<div class="col">' + "".join(pic(p, "250px", False) for p in (STRIP[c*3:] + STRIP[:c*3])[:6] * 2) + '</div>' for c in range(5)),
     "__MQ__": "".join(f'<span class="disp">{x}</span>' for x in ["UGC ads", "Cinematic AI", "Product launches", "Food reels", "Animated shorts"] * 2),
     "__SERIES__": "".join(card("cine", "Cinematic AI series", p, t, i, "w s") for p, t, i in SERIES),
