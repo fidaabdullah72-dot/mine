@@ -175,7 +175,7 @@ else {
     }
   });
   /* series parallax */
-  $$('.series li').forEach((li, i) => gsap.to(li, { y: [-60, 50, -20][i], ease: 'none', scrollTrigger: { trigger: '.series', start: 'top bottom', end: 'bottom top', scrub: true } }));
+  if (innerWidth > 640) $$('.series li').forEach((li, i) => gsap.to(li, { y: [-60, 50, -20][i], ease: 'none', scrollTrigger: { trigger: '.series', start: 'top bottom', end: 'bottom top', scrub: true } }));
 
   /* ---------- services & process ---------- */
   $$('.svc li').forEach(li => {

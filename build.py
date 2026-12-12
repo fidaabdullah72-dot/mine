@@ -12,27 +12,28 @@ SITE = {
     "booking": "",
 }
 
-SERIES = [
-    ("gta1", "Vice Heist", "1nktR7i-IB6-YsfNhQiKFW7EWtBqNgei-"),
-    ("gta4", "The Chase", "16R3uvjYXBebFuyndDp8oXgKMtyVH9W3z"),
-    ("gta2", "The Yacht Job", "1OOAzTXI6GvhsnBRk2bBTgzEbyIEWOMtU"),
+# The three big cards in the first video section, left to right
+FEATURED = [
+    ("ugc", "UGC ad", "ugc8", "Peptide Product Page", "1GARq4A8KReVBNdfQc_bLYZ-x5SfNYCX0"),
+    ("food", "Food & beverage", "food3", "Freshly Juiced", "13epo37xG_j9npBmPZytQDIl1j7r96Z6A"),
+    ("story", "Animated short", "st3", "The Street Cart", "1ThOb3KDjZ3hMHPiQ1kkxKS2xjtKlbR7x"),
 ]
 WORK = [
     ("ugc", "UGC ad", "ugc4", "Street Interview", "1QmWD4DI38_s8iMABhe5yQTuMUzu2KdFp"),
     ("prod", "Product launch", "d3d1", "Card Box Reveal", "1rJmZgo9IVyzcRc1JRPmGPsnDZLq7iHRm"),
-    ("food", "Food & beverage", "food3", "Freshly Juiced", "13epo37xG_j9npBmPZytQDIl1j7r96Z6A"),
+    ("cine", "Cinematic AI", "gta1", "Vice Heist", "1nktR7i-IB6-YsfNhQiKFW7EWtBqNgei-"),
     ("story", "Animated short", "st1", "The Proposal", "169y5rsYbHK6vcF1ddHExMtsiGVby69Hs"),
     ("ugc", "UGC ad", "ugc1", "Creator App Demo", "1qMG9PP6dsIjxVYsqy50yjTFV0cGDwwtY"),
     ("food", "Food & beverage", "food1", "Caprese Croissant", "1g6aYIA-9fxZkRavl9TNpTHOPcfCLTBTH"),
     ("prod", "SaaS launch", "saas2", "CardLedger Launch", "1iRmDT5CPUttWXfeIYoAKJ1Xe5mCdOhOB"),
     ("ugc", "UGC ad", "ugc6", "Prentiss Services", "1b0F6Srcmoi70NJP5YGTbk0rJqS_yGVrl"),
-    ("story", "Animated short", "st3", "The Street Cart", "1ThOb3KDjZ3hMHPiQ1kkxKS2xjtKlbR7x"),
+    ("cine", "Cinematic AI", "gta4", "The Chase", "16R3uvjYXBebFuyndDp8oXgKMtyVH9W3z"),
     ("food", "Food & beverage", "prev1", "Let's Roll", "1oU4yBrwXb7VgU3CIoIBfydkzrMQroU-n"),
-    ("ugc", "UGC ad", "ugc8", "Peptide Product Page", "1GARq4A8KReVBNdfQc_bLYZ-x5SfNYCX0"),
+    ("cine", "Cinematic AI", "gta2", "The Yacht Job", "1OOAzTXI6GvhsnBRk2bBTgzEbyIEWOMtU"),
     ("food", "Food & beverage", "food4", "Fire Chicken", "1Nk3K0C9B8kyN6kUk3Ejjczks29BUUpvL"),
 ]
 STRIP = ["gta1", "ugc4", "food3", "d3d1", "st1", "gta4", "ugc6", "food1", "prev1", "st3", "ugc1", "food4", "saas2", "ugc8", "gta2"]
-FILTERS = [("all", "All"), ("ugc", "UGC ads"), ("prod", "Product & SaaS"), ("food", "Food"), ("story", "Animation")]
+FILTERS = [("all", "All"), ("ugc", "UGC ads"), ("prod", "Product & SaaS"), ("food", "Food"), ("cine", "Cinematic AI"), ("story", "Animation")]
 SERVICES = [
     ("UGC ads", "AI creators who talk, demo and react like real customers. Strong first-second hooks, burned-in captions, cut for Meta and TikTok."),
     ("Cinematic AI", "Story-led sequences with real camera language. Brand films that play like a trailer."),
@@ -78,7 +79,7 @@ rep = {
     "__CONTACTS__": contacts(),
     "__WALL__": "".join('<div class="col">' + "".join(pic(p, "250px", False) for p in (STRIP[c*3:] + STRIP[:c*3])[:6] * 2) + '</div>' for c in range(5)),
     "__MQ__": "".join(f'<span class="disp">{x}</span>' for x in ["UGC ads", "Cinematic AI", "Product launches", "Food reels", "Animated shorts"] * 2),
-    "__SERIES__": "".join(card("cine", "Cinematic AI series", p, t, i, "w s") for p, t, i in SERIES),
+    "__SERIES__": "".join(card(*w, "w s") for w in FEATURED),
     "__FILTERS__": "".join(f'<button data-f="{f}" aria-pressed="{str(f == "all").lower()}">{n}<sup>{counts[f]}</sup></button>' for f, n in FILTERS),
     "__WORK__": "".join(card(*w) for w in WORK),
     "__SERVICES__": "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in SERVICES),

@@ -99,7 +99,7 @@ section{padding-block:clamp(80px,11vw,168px)}
 .series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
 .series li:nth-child(2){margin-top:clamp(0px,8vw,120px)}
 .series li:nth-child(3){margin-top:clamp(0px,4vw,60px)}
-@media(max-width:640px){.series{grid-template-columns:repeat(2,minmax(0,1fr))}.series li:nth-child(n){margin-top:0}.series li:nth-child(3){display:none}}
+@media(max-width:640px){.series{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}.series::-webkit-scrollbar{display:none}.series li{flex:0 0 72%;scroll-snap-align:start}.series li:nth-child(n){margin-top:0}}
 
 .flt{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:32px;font-size:15px}
 .flt button{color:var(--mu);min-height:44px;transition:color .3s}
@@ -208,7 +208,7 @@ header.hid{transform:translateY(-100%)}
 <div class="mq" aria-hidden="true"><div>__MQ__</div></div>
 
 <section id="series"><div class="in">
-  <div class="hd rv"><h2>Cinematic AI series</h2><p>An open-world crime series: heists, chases and night city light. Every shot generated, then cut for vertical like a trailer.</p></div>
+  <div class="hd rv"><h2>Featured work</h2><p>A UGC ad, a food edit and an animated short. Three styles, each cut for vertical.</p></div>
   <ul class="series">__SERIES__</ul>
 </div></section>
 
