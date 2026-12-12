@@ -157,11 +157,11 @@ else {
   gsap.to('#wall', { yPercent: 12, ease: 'none', immediateRender: false, scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
 
   /* ---------- headings: characters rise in ---------- */
-  $$('.hd h2, .film h3, .ct h2').forEach(h => {
+  $$('.hd h2, .ct h2').forEach(h => {
     const chars = split(h);
     gsap.from(chars, { yPercent: 115, duration: 1.1, ease: 'expo.out', stagger: 0.022, scrollTrigger: { trigger: h, start: 'top 88%' } });
   });
-  $$('.hd p, .film p, .film .v, .flt, .mail, .cl > div').forEach(el =>
+  $$('.hd p, .flt, .mail, .cl > div').forEach(el =>
     gsap.from(el, { opacity: 0, y: 30, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
 
   /* ---------- video cards: cinematic wipe + zoom ---------- */
