@@ -10,9 +10,10 @@ SITE = {
     "whatsapp": "+92 307 4972166",
     "instagram": "",
     "booking": "",
+    "url": "https://mine-gules-five.vercel.app",
 }
 
-# The three big cards in the first video section, left to right
+# The three full-screen featured videos, top to bottom
 FEATURED = [
     ("ugc", "UGC ad", "ugc6", "Prentiss Services", "1b0F6Srcmoi70NJP5YGTbk0rJqS_yGVrl"),
     ("prod", "3D product launch", "d3d1", "Card Box Reveal", "1rJmZgo9IVyzcRc1JRPmGPsnDZLq7iHRm"),
@@ -36,61 +37,98 @@ WORK = [
     ("story", "Animated short", "st3", "The Street Cart", "1ThOb3KDjZ3hMHPiQ1kkxKS2xjtKlbR7x"),
 ]
 WIDE = {"wed1"}  # 16:9 videos, opened in a wide player
-STRIP = ["gta1", "ugc4", "food3", "d3d1", "st1", "gta4", "ugc6", "food1", "prev1", "st3", "ugc1", "food4", "saas2", "ugc8", "gta2"]
 FILTERS = [("all", "All"), ("ugc", "UGC ads"), ("prod", "Product & SaaS"), ("food", "Food"), ("cine", "Cinematic AI"), ("story", "Animation"), ("sport", "Sports & clips"), ("event", "Events")]
+# Featured panels: background colour and one line of copy, keyed by still name
+PANELS = {
+    "ugc6": ("#22301a", "The owner talks straight to camera, then the job speaks for itself: before, after, call to action."),
+    "d3d1": ("#1b1552", "The story of a sealed box worth $1,171,200, told in 3D and landing on the CardLedger app."),
+    "food4": ("#6b2310", "Flame to plate for Madira Social, with the titles set right into the cooking."),
+}
+# What the three hero phones swipe through: left, centre, right
+PHONES = [["ugc6", "food3", "ugc8"], ["d3d1", "gta1", "ugc4", "st1"], ["food4", "gta2", "st3"]]
+# (name, text, still shown next to the cursor)
 SERVICES = [
-    ("UGC ads", "AI creators who talk, demo and react like real customers. Strong first-second hooks, burned-in captions, cut for Meta and TikTok."),
-    ("Cinematic AI", "Story-led sequences with real camera language. Brand films that play like a trailer."),
-    ("Product & SaaS launches", "3D product reveals, app demos and launch edits that make a release feel like an event."),
-    ("Food & beverage", "Macro shots, pours and sizzle, cut tight to music for menus, launches and delivery apps."),
-    ("Animated shorts", "Character-driven stories built for retention and shares."),
-    ("Long-form", "Weddings, events and YouTube edits with grading, sound design and pacing that holds."),
+    ("UGC ads", "AI creators who talk, demo and react like real customers. Strong first-second hooks, burned-in captions, cut for Meta and TikTok.", "ugc4"),
+    ("Cinematic AI", "Story-led sequences with real camera language. Brand films that play like a trailer.", "gta1"),
+    ("Product & SaaS", "3D product reveals, app demos and launch edits that make a release feel like an event.", "saas2"),
+    ("Food & beverage", "Macro shots, pours and sizzle, cut tight to music for menus, launches and delivery apps.", "food1"),
+    ("Animated shorts", "Character-driven stories built for retention and shares.", "st3"),
+    ("Events & long-form", "Events and YouTube edits with grading, sound design and pacing that holds.", "wed1"),
 ]
 STEPS = [
-    ("Brief", "Product, audience, platform. I reply with hooks and angles within a day."),
+    ("Brief", "Product, audience, platform. I reply with hooks and angles."),
     ("Script & look", "Script, shot list and visual style signed off before anything is generated."),
     ("Make", "AI footage, voice, music, captions and motion graphics, edited for retention."),
     ("Deliver", "9:16, 1:1 and 16:9 exports, plus hook variations to test."),
 ]
+INFO = {w[2]: w for w in FEATURED + WORK}
 
 
-def pic(p, sizes, lazy=True):
-    # 720 / 1080 / 4K stills: the browser picks by screen size, hovering or opening a card loads the 4K file
-    return (f'<img src="posters/{p}-720.jpg" srcset="posters/{p}-720.jpg 720w, posters/{p}-1080.jpg 1080w, posters/{p}-4k.jpg 2160w" sizes="{sizes}" '
-            f'data-hi="posters/{p}-4k.jpg" width="1080" height="1920" alt=""{' loading="lazy"' if lazy else ""} decoding="async">')
+def pic(p, sizes, lazy=True, extra=""):
+    # The browser picks a size by screen; hovering or opening a card loads the 4K file
+    wide = p in WIDE
+    f, (a, b, c), (w, h) = (p + "w", (1280, 1920, 3840), (1920, 1080)) if wide else (p, (720, 1080, 2160), (1080, 1920))
+    return (f'<img src="posters/{f}-720.jpg" srcset="posters/{f}-720.jpg {a}w, posters/{f}-1080.jpg {b}w, posters/{f}-4k.jpg {c}w" sizes="{sizes}" '
+            f'data-hi="posters/{f}-4k.jpg" width="{w}" height="{h}" alt=""{' loading="lazy"' if lazy else ""} decoding="async"{extra}>')
 
-CARD = "(max-width:640px) 50vw, (max-width:1000px) 34vw, 420px"
 
-def card(cat, tag, p, t, i, cls="w"):
-    return (f'<li class="{cls}" data-c="{cat}"><button class="v" data-id="{i}" data-t="{e(t)}"{' data-wide="1"' if p in WIDE else ""} aria-label="Play {e(t)}">'
-            f'<span class="m">{pic(p, CARD)}<span class="pl">Play</span></span>'
-            f'<span class="cap"><span>{e(t)}</span><span class="mu">{e(tag)}</span></span></button></li>')
+def data(w):
+    wide = ' data-wide="1"' if w[2] in WIDE else ""
+    return f'data-id="{w[4]}" data-t="{e(w[3])}"{wide}'
+
+
+def phone(inner):
+    return f'<span class="bz"><span class="m">{inner}</span><i class="nt"></i><i class="gl"></i></span>'
+
+
+def hero_phone(names, cls):
+    w = [INFO[n] for n in names]
+    feed = "".join(pic(x[2], "(max-width:900px) 60vw, 24vw", False, f' {data(x)}') for x in w)
+    return (f'<div class="hp {cls}"><div class="fl"><button class="ph v feed" {data(w[0])} aria-label="Play a video">'
+            f'{phone(f"""<span class="strip">{feed}</span>""")}</button></div></div>')
+
+
+def panel(w):
+    colour, text = PANELS[w[2]]
+    words = "".join(f"<span class=\"l\">{e(x)}</span> " for x in (w[3].rsplit(" ", 1)))
+    return (f'<article class="pn" style="--pc:{colour}"><div class="pi"><h3 class="disp">{words}</h3>'
+            f'<button class="ph v" {data(w)} aria-label="Play {e(w[3])}">{phone(pic(w[2], "(max-width:900px) 70vw, 380px"))}</button>'
+            f'<div class="pc"><p class="tag">{e(w[1])}</p><p>{e(text)}</p></div><i class="dm"></i></div></article>')
+
+
+def card(w):
+    wide = w[2] in WIDE
+    size = "(max-width:900px) 130vw, 940px" if wide else "(max-width:900px) 70vw, 340px"
+    return (f'<li class="cd{" wd" if wide else ""}" data-c="{w[0]}"><button class="v" {data(w)} aria-label="Play {e(w[3])}">'
+            f'<span class="m">{pic(w[2], size)}</span><span class="cap"><b>{e(w[3])}</b><span>{e(w[1])}</span></span></button></li>')
+
 
 def contacts():
     ext = 'target="_blank" rel="noopener"'
     digits = "".join(c for c in SITE["whatsapp"] if c.isdigit())
-    rows = [("Email", f'mailto:{SITE["email"]}', SITE["email"], ""), ("WhatsApp", f"https://wa.me/{digits}", SITE["whatsapp"], ext)]
+    rows = [(f"https://wa.me/{digits}", f'WhatsApp {SITE["whatsapp"]}')]
     if SITE["instagram"]:
-        rows.append(("Instagram", "https://instagram.com/" + SITE["instagram"].lstrip("@"), SITE["instagram"], ext))
+        rows.append(("https://instagram.com/" + SITE["instagram"].lstrip("@"), f'Instagram {SITE["instagram"]}'))
     if SITE["booking"]:
-        rows.append(("Book a call", SITE["booking"], "15-minute intro", ext))
-    return "".join(f'<div><span>{a}</span><a class="u" href="{e(h)}" {x}>{e(t)}</a></div>' for a, h, t, x in rows)
+        rows.append((SITE["booking"], "Book a call"))
+    return "".join(f'<a class="btn mg" href="{e(h)}" {ext}>{e(t)}</a>' for h, t in rows)
+
 
 counts = {f: (len(WORK) if f == "all" else sum(1 for w in WORK if w[0] == f)) for f, _ in FILTERS}
 html_out = open(os.path.join(D, "template.html")).read()
 rep = {
-    "__NAME__": e(SITE["name"]), "__ROLE__": e(SITE["role"]), "__EMAIL__": e(SITE["email"]),
+    "__NAME__": e(SITE["name"]), "__ROLE__": e(SITE["role"]), "__EMAIL__": e(SITE["email"]), "__URL__": e(SITE["url"]),
     "__CONTACTS__": contacts(),
-    "__WALL__": "".join('<div class="col">' + "".join(pic(p, "250px", False) for p in (STRIP[c*3:] + STRIP[:c*3])[:6] * 2) + '</div>' for c in range(5)),
-    "__MQ__": "".join(f'<span class="disp">{x}</span>' for x in ["UGC ads", "Cinematic AI", "Product launches", "Food reels", "Animated shorts"] * 2),
-    "__SERIES__": "".join(card(*w, "w s") for w in FEATURED),
+    "__PHONES__": hero_phone(PHONES[0], "hl") + hero_phone(PHONES[2], "hr") + hero_phone(PHONES[1], "hm"),
+    "__PANELS__": "".join(panel(w) for w in FEATURED),
     "__FILTERS__": "".join(f'<button data-f="{f}" aria-pressed="{str(f == "all").lower()}">{e(n)}<sup>{counts[f]}</sup></button>' for f, n in FILTERS),
-    "__WORK__": "".join(card(*w) for w in WORK),
-    "__SERVICES__": "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in SERVICES),
-    "__STEPS__": "".join(f'<li><span class="mu">{n}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for n, (a, b) in enumerate(STEPS, 1)),
+    "__WORK__": "".join(card(w) for w in WORK),
+    "__SERVICES__": "".join(f'<li data-k="{k}"><h3 class="disp">{e(a)}</h3><p>{e(b)}</p></li>' for k, (a, b, _) in enumerate(SERVICES)),
+    "__PEEK__": "".join(f'<img src="posters/{p}-720.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">' for _, _, p in SERVICES),
+    "__STEPS__": "".join(f'<li><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in STEPS),
 }
 for k, v in rep.items():
     html_out = html_out.replace(k, v)
-assert "__" not in html_out.replace("__proto__", ""), "unfilled placeholder"
+assert "__" not in html_out, "unfilled placeholder"
 open(os.path.join(D, "index.html"), "w").write(html_out)
 print("built", len(html_out))
