@@ -10,204 +10,191 @@
 <meta property="og:image" content="https://mine-gules-five.vercel.app/posters/wed1w-1080.jpg">
 <meta property="og:url" content="https://mine-gules-five.vercel.app">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c0a09">
+<meta name="theme-color" content="#0d0d0d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0a09;--ink:#f5f0e8;--mu:#a39b90;--ln:#f5f0e81f;--ac:#ff5a1f;--pad:clamp(18px,3vw,56px);--ease:cubic-bezier(.22,1,.36,1)}
+/* Type: --t1 display, --t2 section, --t3 list, --t4 lead, --t5 text. Space: multiples of 8. One accent, one easing curve. */
+:root{color-scheme:dark;--bg:#0d0d0d;--ink:#f4f2ee;--mu:#9a9792;--ln:#ffffff1c;--ac:#ff5a1f;--r:12px;
+--t2:clamp(56px,7.6vw,120px);--t3:clamp(36px,4.2vw,64px);--t4:clamp(17px,1.4vw,20px);--t5:16px;
+--pad:clamp(20px,4vw,64px);--sec:clamp(96px,11vw,176px);--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t5)/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 img{display:block;max-width:100%;height:auto}
-.disp{font-family:Archivo,Impact,sans-serif;font-weight:800;font-stretch:62%;text-transform:uppercase;letter-spacing:-.012em;line-height:.84}
-:focus-visible{outline:2px solid var(--ac);outline-offset:5px}
-::selection{background:var(--ac);color:#0c0a09}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px;border-radius:999px;background:var(--ink);color:#0c0a09;font-weight:600;font-size:16px;transition:background-color .3s,color .3s}
-.btn:hover{background:var(--ac)}
-/* film grain: one static tile, never repainted */
-#gr{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -.15'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");will-change:transform}
+.disp{font-family:Archivo,Impact,sans-serif;font-weight:800;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em;line-height:.86}
+h2{font-size:var(--t2);margin-left:-.035em}
+.mu{color:var(--mu)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:4px}
+::selection{background:var(--ac);color:#0d0d0d}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--ac);color:#0d0d0d;font-weight:600;transition:background-color .3s,color .3s}
+.btn:hover{background:var(--ink)}
+.gh{min-height:48px;padding:0 22px;margin-top:24px;font-size:var(--t5);background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff47}
+.gh:hover{background:var(--ink);color:#0d0d0d}
+.btn i{border-left:10px solid;border-block:6px solid transparent}
 
 /* header */
-header{position:fixed;inset:0 0 auto;z-index:20;transition:transform .5s var(--ease),background-color .3s}
+header{position:fixed;inset:0 0 auto;z-index:20;transition:transform .6s var(--ease),background-color .3s}
 header.sc{background:var(--bg)}
 header.hid{transform:translateY(-100%)}
-header div{display:flex;align-items:center;justify-content:space-between;height:68px;padding-inline:var(--pad)}
-header .nm{font-size:27px;line-height:1}
-header nav{display:flex;gap:30px;font-size:16px;font-weight:500}
-header nav a{display:inline-flex;align-items:center;min-height:44px;transition:color .25s}
+header div{display:flex;align-items:center;justify-content:space-between;height:72px;padding-inline:var(--pad)}
+header .nm{display:flex;align-items:center;min-height:44px;font-size:28px;line-height:1}
+header nav{display:flex;gap:32px;font-weight:500}
+header nav a{display:flex;align-items:center;min-height:44px;transition:color .3s}
 header nav a:hover{color:var(--ac)}
 @media(max-width:700px){header nav a:not(:last-child){display:none}}
 
 /* phone */
 .ph{display:block;width:var(--pw);position:relative}
-.bz{display:block;position:relative;aspect-ratio:1/2.02;padding:3.2%;border-radius:calc(var(--pw)*.145);background:#080707;box-shadow:inset 0 0 0 1.5px #77706a,inset 0 0 0 4px #1b1917,0 50px 90px -30px #000,0 18px 40px -18px #000000b3}
-.bz .m{display:block;position:relative;height:100%;overflow:hidden;border-radius:calc(var(--pw)*.115);background:#1b1917;isolation:isolate}
+.ph:focus-visible{border-radius:calc(var(--pw)*.145)}
+.bz{display:block;position:relative;aspect-ratio:1/2.02;padding:3%;border-radius:calc(var(--pw)*.145);background:#050505;box-shadow:inset 0 0 0 1.5px #5d5b58,0 40px 80px -32px #000}
+.bz .m{display:block;position:relative;height:100%;overflow:hidden;border-radius:calc(var(--pw)*.118);background:#1b1b1b;isolation:isolate}
 .bz .m img{width:100%;height:100%;object-fit:cover}
-.nt{position:absolute;left:50%;top:3.1%;width:27%;height:3.5%;margin-left:-13.5%;border-radius:99px;background:#080707}
-.gl{position:absolute;inset:3.2%;inset-block:1.6%;border-radius:calc(var(--pw)*.115);pointer-events:none;background:linear-gradient(118deg,#ffffff38 0,#ffffff0f 21%,#fff0 21.4%,#fff0 100%)}
+.nt{position:absolute;left:50%;top:3.1%;width:26%;height:3.3%;margin-left:-13%;border-radius:99px;background:#050505}
 .strip{display:block;height:100%;will-change:transform}
 
 /* hero */
-.hero{--pw:min(36svh,23.5vw);--hf:min(16.2vw,33svh);position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
-.lk{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform}
-.lk1{width:90vw;height:90vw;right:-34vw;top:-46vw;background:radial-gradient(closest-side,#ff5a1f9e,#b5300a4d 45%,#b5300a00);animation:lk1 17s ease-in-out infinite alternate}
-.lk2{width:70vw;height:70vw;left:-34vw;bottom:-44vw;background:radial-gradient(closest-side,#8a2a0c80,#8a2a0c00);animation:lk2 21s ease-in-out infinite alternate}
-@keyframes lk1{to{transform:translate3d(-14vw,7vw,0) scale(1.12)}}
-@keyframes lk2{to{transform:translate3d(12vw,-8vw,0) scale(1.18)}}
-.hero h1{position:absolute;inset:calc(68px + 3.5svh) var(--pad) auto;z-index:0;font-size:var(--hf)}
-.hero h1 .r{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--pw) - 1.2vw)}
+.hero{--pw:min(36svh,23.5vw);--hf:min(15.3vw,31svh);--ht:calc(72px + 3svh);position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
+.hero h1{position:absolute;inset:var(--ht) var(--pad) auto;font-size:var(--hf)}
+.hero h1 .r{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--pw) + 2.2vw)}
 .hw{display:block;overflow:hidden;padding-top:.04em;white-space:nowrap}
 .hw>span{display:block}
 .r .hw:first-child{text-align:right}
-.r:first-child .hw:first-child{padding-right:1.3vw}
 .hp{position:absolute;left:50%;margin-left:calc(var(--pw)/-2);will-change:transform}
-.hm{z-index:3;top:calc(68px + 5svh)}
-.hl,.hr{--pw:min(28svh,18vw);z-index:2;top:50svh}
-.hl{transform:translateX(0);margin-left:calc(var(--pw)/-2 - 22.5vw)}
-.hr{margin-left:calc(var(--pw)/-2 + 22.5vw)}
-.hl .ph{transform:perspective(1100px) rotateY(26deg) rotateZ(-7deg)}
-.hr .ph{transform:perspective(1100px) rotateY(-26deg) rotateZ(7deg)}
-.hm .ph{transform:perspective(1400px) rotateX(3deg)}
-.fl{animation:fl 7s ease-in-out infinite alternate}.fl,.lk{animation-play-state:var(--run,running)!important}
-.hl .fl{animation-duration:8.5s;animation-delay:-3s}.hr .fl{animation-duration:9.5s;animation-delay:-5s}
-@keyframes fl{from{transform:translate3d(0,-9px,0)}to{transform:translate3d(0,11px,0)}}
-.hi{position:absolute;z-index:4;left:var(--pad);bottom:clamp(24px,5svh,56px);width:min(15vw,250px);font-size:clamp(15px,1.15vw,18px);line-height:1.45}
-.hc{position:absolute;z-index:4;right:var(--pad);bottom:clamp(24px,5svh,56px)}
-.tri{width:0;height:0;border-left:11px solid;border-block:7px solid transparent}
+.hm{z-index:3;top:calc(var(--ht) + 1svh)}
+.hl,.hr{--pw:min(27svh,17.5vw);z-index:2;top:calc(var(--ht) + var(--hf)*1.86)}
+.hl{margin-left:calc(var(--pw)/-2 - 21vw)}
+.hr{margin-left:calc(var(--pw)/-2 + 21vw)}
+.hl .ph{transform:perspective(1400px) rotateY(18deg) rotateZ(-3deg)}
+.hr .ph{transform:perspective(1400px) rotateY(-18deg) rotateZ(3deg)}
+.fl{animation:fl 8s ease-in-out infinite alternate;animation-play-state:var(--run,running)}
+.hl .fl,.hr .fl{animation-duration:10s;animation-delay:-4s}
+@keyframes fl{from{transform:translate3d(0,-5px,0)}to{transform:translate3d(0,5px,0)}}
+.hi,.hc{position:absolute;z-index:4;bottom:clamp(24px,5svh,56px)}
+.hi{left:var(--pad);width:min(15vw,232px);text-wrap:balance}
+.hc{right:var(--pad)}
 @media(max-width:900px){
- .hero{--pw:min(58vw,31svh);--hf:min(23.5vw,15svh);min-height:640px}
- .hero h1{inset-block-start:76px}
- .hero h1 .r{display:flex;justify-content:center;gap:.2em}.r:first-child .hw:first-child{padding-right:0}
- .hl,.hr{--pw:min(44vw,25svh);top:calc(76px + var(--hf)*2)}
- .hl{margin-left:calc(var(--pw)/-2 - 37vw)}.hr{margin-left:calc(var(--pw)/-2 + 37vw)}
- .hm{top:calc(76px + var(--hf)*1.62)}
- .hero::after{content:"";position:absolute;inset:auto 0 0;height:38%;z-index:3;background:linear-gradient(#0c0a0900,#0c0a09 62%);pointer-events:none}
- .hi{width:auto;right:var(--pad);bottom:98px;font-size:16px;line-height:1.45}
- .hc{left:var(--pad);bottom:24px}.hc .btn{width:100%;justify-content:center}
+ .hero{--pw:min(56vw,30svh);--hf:min(22.4vw,14.5svh);--ht:80px;min-height:620px}
+ .hero h1 .r{display:flex;justify-content:center;gap:.2em}
+ .hm{top:calc(var(--ht) + var(--hf)*1.72 + 20px)}
+ .hl,.hr{--pw:min(42vw,23svh);top:calc(var(--ht) + var(--hf)*1.72 + 64px)}
+ .hl{margin-left:calc(var(--pw)/-2 - 39vw)}.hr{margin-left:calc(var(--pw)/-2 + 39vw)}
+ .hero::after{content:"";position:absolute;inset:auto 0 0;height:260px;z-index:3;background:linear-gradient(#0d0d0d00,#0d0d0d 46%);pointer-events:none}
+ .hi{inset-inline:var(--pad);width:auto;bottom:100px;text-align:center}
+ .hc{inset-inline:var(--pad);bottom:24px}.hc .btn{width:100%}
 }
 
-/* featured: full-screen panels that stack over each other */
-.sh{padding:clamp(88px,11vw,170px) var(--pad) clamp(28px,3.5vw,52px);display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap}
-.sh h2{font-size:clamp(60px,9vw,150px)}
-.sh p{max-width:34ch;color:var(--mu)}
-.pn{--pw:min(38svh,27vw);position:sticky;top:0;height:100svh;min-height:560px}
-.pi{position:relative;height:100%;overflow:hidden;background:var(--pc);border-radius:clamp(20px,2.4vw,36px) clamp(20px,2.4vw,36px) 0 0;transform-origin:50% 0}
-.dm{position:absolute;inset:0;z-index:2;background:#0c0a09;opacity:0;pointer-events:none}
-.pn h3{position:absolute;left:var(--pad);top:9svh;font-size:min(17.6vw,38svh)}
-.pn .l{display:block;white-space:nowrap;overflow:hidden;padding-top:.04em}
-.pn .ph{position:absolute;right:12.5vw;top:50%;margin-top:calc(var(--pw)*-1.01);z-index:1;transition:transform .7s var(--ease)}
-.pn .ph:hover{transform:perspective(1200px) rotateY(-9deg) rotateX(2deg) scale(1.025)}
-.pn:nth-of-type(even) h3{left:auto;right:var(--pad);text-align:right}
-.pn:nth-of-type(even) .ph{right:auto;left:12.5vw}
-.pn:nth-of-type(even) .ph:hover{transform:perspective(1200px) rotateY(9deg) rotateX(2deg) scale(1.025)}
-.pc{position:absolute;left:var(--pad);bottom:clamp(28px,6svh,64px);width:min(34ch,30vw);font-size:clamp(17px,1.35vw,21px);line-height:1.45}
-.pn:nth-of-type(even) .pc{left:auto;right:var(--pad)}
-.tag{font-weight:600;margin-bottom:6px}
+/* featured */
+.sh{padding:var(--sec) var(--pad) clamp(32px,4vw,56px)}
+.pn{--pw:min(39svh,27vw);position:sticky;top:0;height:100svh;min-height:560px}
+.pi{position:relative;height:100%;overflow:hidden;background:var(--pc);border-radius:32px 32px 0 0;transform-origin:50% 0}
+.dm{position:absolute;inset:0;z-index:2;background:#0d0d0d;opacity:0;pointer-events:none}
+.pn h3{position:absolute;left:var(--pad);top:clamp(72px,12.5svh,120px);font-size:min(14.6vw,26svh);margin-left:-.035em}
+.pn .l{display:block;white-space:nowrap;overflow:hidden;padding:.04em .04em 0;margin-inline:-.04em}.pn .l span{display:block}
+.pn .ph{position:absolute;right:calc(var(--pad) + 6vw);top:50%;margin-top:calc(var(--pw)*-1.01);transition:transform .8s var(--ease)}
+.pn:nth-of-type(even) h3{left:auto;right:var(--pad);text-align:right;margin:0}
+.pn:nth-of-type(even) .ph{right:auto;left:calc(var(--pad) + 6vw)}
+@media(hover:hover){.pn .ph:hover{transform:scale(1.02)}}
+.pc{position:absolute;left:var(--pad);bottom:clamp(72px,12.5svh,120px);width:min(36ch,32vw);font-size:var(--t4);text-wrap:balance}
+.pn:nth-of-type(even) .pc{left:auto;right:var(--pad);text-align:right}
 @media(max-width:900px){
- .pn{--pw:min(60vw,28svh)}
- .pn h3,.pn:nth-of-type(even) h3{inset:34px var(--pad) auto;text-align:left;font-size:min(25vw,17svh)}
- .pn .ph,.pn:nth-of-type(even) .ph{left:50%;right:auto;margin:0 0 0 calc(var(--pw)/-2);top:calc(34px + min(25vw,17svh)*1.6)}
- .pc,.pn:nth-of-type(even) .pc{inset:auto var(--pad) 22px;width:auto;font-size:16px}
+ .pn{--pw:min(56vw,calc((100svh - min(21vw,13svh)*1.72 - 252px)/2.02))}
+ .gh{margin-top:16px}
+ .pi{border-radius:24px 24px 0 0}
+ .pn h3,.pn:nth-of-type(even) h3{inset:40px var(--pad) auto;text-align:left;font-size:min(21vw,13svh);margin-left:-.035em}
+ .pn .ph,.pn:nth-of-type(even) .ph{left:50%;right:auto;margin:0 0 0 calc(var(--pw)/-2);top:calc(40px + min(21vw,13svh)*1.72 + 24px)}
+ .pc,.pn:nth-of-type(even) .pc{inset:auto var(--pad) 24px;width:auto;text-align:left;font-size:var(--t5)}
 }
 
-/* work: pinned sideways gallery on desktop, swipe on phones */
+/* work */
 #work{position:relative;background:var(--bg);z-index:1}
-.pin{height:100svh;min-height:600px;display:flex;flex-direction:column;padding-top:clamp(76px,10svh,104px);padding-bottom:clamp(20px,4svh,40px);overflow:hidden}
-.wh{display:flex;align-items:end;justify-content:space-between;gap:16px 48px;flex-wrap:wrap;padding-inline:var(--pad)}
-.wh h2{font-size:clamp(56px,min(8vw,15svh),130px)}
-.flt{display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px;font-weight:500;max-width:540px;justify-content:flex-end}
-.flt button{min-height:40px;color:var(--mu);transition:color .25s;white-space:nowrap}
+.pin{height:100svh;min-height:600px;display:flex;flex-direction:column;padding-block:clamp(88px,12svh,120px) clamp(32px,6svh,56px);overflow:hidden}
+.wh{display:flex;align-items:end;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;padding-inline:var(--pad)}
+.flt{display:flex;gap:24px;font-weight:500}
+.flt button{min-height:44px;color:var(--mu);transition:color .3s;white-space:nowrap}
 .flt button:hover{color:var(--ink)}
 .flt button[aria-pressed=true]{color:var(--ac)}
-.flt sup{font-size:12px;margin-left:3px;line-height:0}
-.trk{--ch:min(56svh,600px);display:flex;gap:clamp(14px,1.6vw,26px);padding-inline:var(--pad);margin-block:auto;width:max-content;will-change:transform}
+.trk{--ch:min(54svh,600px);display:flex;gap:24px;padding-inline:var(--pad);margin-block:auto;width:max-content;will-change:transform}
 .cd{width:calc(var(--ch)*.5625);flex:none}
 .cd.wd{width:calc(var(--ch)*1.7778)}
 .cd.off{display:none}
-.cd .v{display:block;width:100%}
-.cd .m{display:block;height:var(--ch);overflow:hidden;border-radius:14px;background:#1b1917}
-.cd img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
-.cd .v:hover img{transform:scale(1.05)}
-.cap{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:16px;transition:color .25s}
-.cap b{font-weight:600}.cap span{color:var(--mu);text-align:right}
-.cd .v:hover b{color:var(--ac)}
-.bar{height:3px;margin-inline:var(--pad);background:var(--ln);border-radius:3px;overflow:hidden}
+.cd .v{display:block;width:100%;border-radius:var(--r)}
+.cd .m{display:block;height:var(--ch);overflow:hidden;border-radius:var(--r);background:#1b1b1b}
+.cd img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+@media(hover:hover){.cd .v:hover img{transform:scale(1.04)}}
+.cap{display:flex;justify-content:space-between;gap:16px;padding-top:16px;white-space:nowrap}
+.cap b{font-weight:500}.cap span{color:var(--mu)}
+.bar{height:2px;margin-inline:var(--pad);background:var(--ln)}
 .bar i{display:block;height:100%;background:var(--ac);transform:scaleX(0);transform-origin:0 50%}
 @media(max-width:900px){
- .pin{height:auto;min-height:0;padding-block:88px 56px}
- .flt{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);max-width:none;width:100vw;scrollbar-width:none}
- .flt button{min-height:46px;flex:none}
- .trk{--ch:124vw;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin-block:20px 26px;scrollbar-width:none;will-change:auto}
+ .pin{height:auto;min-height:0;padding-block:var(--sec) 0}
+ .flt{overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);width:100vw;scrollbar-width:none}
+ .flt button{flex:none}
+ .trk{--ch:124vw;width:auto;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin-block:16px 32px;scrollbar-width:none;will-change:auto}
  .trk::-webkit-scrollbar,.flt::-webkit-scrollbar{display:none}
  .cd,.cd.wd{width:70vw;scroll-snap-align:start}
- .cap{flex-direction:column;gap:0}.cap span{text-align:left}
+ .cap{display:block}.cap b,.cap span{display:block}
 }
 .no-g .pin{height:auto}.no-g .trk{width:auto;overflow-x:auto;margin-block:32px}
 
 /* services */
-#services .sh{padding-bottom:clamp(24px,3vw,44px)}
-.svc li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px 48px;align-items:center;padding:clamp(18px,2vw,30px) var(--pad);border-top:1px solid var(--ln);transition:background-color .35s,color .35s}
-.svc li:last-child{border-bottom:1px solid var(--ln)}
-.svc h3{font-size:clamp(42px,6.6vw,108px);transition:transform .6s var(--ease)}
-.svc p{color:var(--mu);max-width:44ch;transition:color .35s}
-@media(hover:hover) and (pointer:fine){.svc li:hover{background:var(--ac);color:#0c0a09}.svc li:hover p{color:#0c0a09}.svc li:hover h3{transform:translateX(1.4vw)}}
-@media(max-width:900px){.svc li{grid-template-columns:1fr}}
-#pk{position:fixed;left:0;top:0;z-index:15;width:min(17vw,30svh);aspect-ratio:9/16;margin:calc(min(17vw,30svh)*-.89) 0 0 calc(min(17vw,30svh)/-2);pointer-events:none;border-radius:14px;overflow:hidden;clip-path:inset(50% 0 50% 0 round 14px);transition:clip-path .5s var(--ease);will-change:transform}
-#pk.on{clip-path:inset(0 0 0 0 round 14px)}
-#pk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.svc{padding-inline:var(--pad)}
+.svc li{display:grid;grid-template-columns:7fr 5fr;gap:8px 24px;align-items:center;padding-block:32px;border-top:1px solid var(--ln)}
+.svc h3{font-size:var(--t3);transition:color .3s}
+.svc p{color:var(--mu);font-size:var(--t4);max-width:36ch}
+@media(hover:hover) and (pointer:fine){.svc li:hover h3{color:var(--ac)}}
+@media(max-width:900px){.svc li{grid-template-columns:1fr;padding-block:24px}}
+#pk{--w:min(15vw,27svh);position:fixed;left:0;top:0;z-index:15;width:var(--w);aspect-ratio:9/16;margin:calc(var(--w)*-.89) 0 0 calc(var(--w)/-2);pointer-events:none;border-radius:var(--r);overflow:hidden;opacity:0;transition:opacity .3s;will-change:transform}
+#pk.on{opacity:1}
+#pk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
 #pk img.on{opacity:1}
 
 /* process */
-.how{padding:clamp(88px,11vw,170px) var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(20px,3vw,48px)}
-.how h2{grid-column:1/-1;font-size:clamp(60px,9vw,150px);margin-bottom:clamp(8px,2vw,28px)}
-.how ol{display:contents}
-.how h3{font:700 clamp(24px,2.2vw,34px)/1.1 Archivo,sans-serif;margin-bottom:10px}
-.how li p{color:var(--mu);max-width:32ch}
-@media(max-width:900px){.how{grid-template-columns:1fr;gap:30px}}
+.how{padding:var(--sec) var(--pad)}
+.how ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,72px)}
+.how h3{font:600 var(--t4)/1.4 Inter,sans-serif;margin-bottom:8px}
+.how p{color:var(--mu);max-width:28ch}
+@media(max-width:900px){.how ol{grid-template-columns:1fr;gap:32px}.how p{max-width:none}}
 
-/* finale */
-#contact{background:var(--ac);color:#0c0a09;border-radius:clamp(20px,2.4vw,36px) clamp(20px,2.4vw,36px) 0 0;padding:clamp(44px,4.4vw,80px) var(--pad) 24px;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-#contact h2{font-size:min(21.6vw,46svh);margin-bottom:auto;white-space:nowrap}
-.mail{display:inline-block;margin-top:clamp(32px,3.2vw,60px);font:700 clamp(24px,5vw,80px)/1.15 Archivo,sans-serif;font-stretch:75%;letter-spacing:-.02em;background:linear-gradient(currentColor,currentColor) 0 100%/100% .06em no-repeat;transition:background-size .5s var(--ease)}
-.mail:hover{background-size:0 .06em}
-.cl{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,1.8vw,32px)}
-.cl .btn{background:#0c0a09;color:var(--ink)}.cl .btn:hover{background:var(--ink);color:#0c0a09}
-.ft{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(32px,3vw,52px);font-size:15px;font-weight:500}
-#contact :focus-visible{outline-color:#0c0a09}
-@media(max-width:900px){#contact{min-height:86svh}#contact h2{font-size:21vw}}
+/* contact */
+#contact{background:var(--ac);color:#0d0d0d;border-radius:32px 32px 0 0;padding:clamp(56px,5.5vw,88px) var(--pad) 24px;min-height:100svh;display:flex;flex-direction:column}
+#contact h2{font-size:min(21vw,42svh);margin-bottom:auto;white-space:nowrap}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px}
+.mail{padding-block:8px;background-origin:content-box!important;font:600 clamp(22px,3.4vw,52px)/1.3 Inter,sans-serif;letter-spacing:-.03em;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;transition:background-size .6s var(--ease)}
+.mail:hover{background-size:0 2px}
+.cl{display:flex;flex-wrap:wrap;gap:12px}
+#contact .btn{background:#0d0d0d;color:var(--ink)}#contact .btn:hover{background:var(--ink);color:#0d0d0d}
+.ft{display:flex;align-items:center;justify-content:space-between;margin-top:48px;font-weight:500}
+.ft a{display:flex;align-items:center;min-height:44px}
+#contact :focus-visible{outline-color:#0d0d0d}
+@media(max-width:900px){#contact{border-radius:24px 24px 0 0;min-height:80svh}#contact h2{font-size:20.6vw}.cl,.cl .btn{width:100%}.ft{margin-top:24px}}
 
 /* player */
-.pv{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:68px 16px 24px;background:#0c0a09;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s}
-.pv.open{opacity:1;visibility:visible;transition:opacity .4s var(--ease)}
-.pv .box{position:relative;max-width:100%;border-radius:14px;overflow:hidden;background:#000}
+.pv{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:72px 16px 24px;background:#0d0d0d;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.pv.open{opacity:1;visibility:visible;transition:opacity .4s}
+.pv .box{position:relative;max-width:100%;border-radius:var(--r);overflow:hidden;background:#000}
 .pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s}.pv iframe.on{opacity:1}
 .pv .wait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pv .top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad);height:68px;font-weight:600}
-.pv .top button{min-height:44px}.pv .top button:hover{color:var(--ac)}
-.fly{position:fixed;z-index:31;overflow:hidden;border-radius:14px;background:#000;pointer-events:none}
+.pv .top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad);height:72px;font-weight:500}
+.pv .top button{min-height:44px;transition:color .3s}.pv .top button:hover{color:var(--ac)}
+.fly{position:fixed;z-index:31;overflow:hidden;border-radius:var(--r);background:#000;pointer-events:none}
 .fly img{width:100%;height:100%;object-fit:cover}
 
 html.lenis,html.lenis body{height:auto}.lenis-stopped{overflow:hidden}
-/* preloader */
-#pre{position:fixed;inset:0;z-index:100;background:var(--ac);color:#0c0a09;display:none}
-.js #pre{display:block}
-#pre div{position:absolute;inset:auto var(--pad) clamp(20px,4svh,44px);display:flex;justify-content:space-between;align-items:end}
-#pre span{font-size:min(17vw,30svh)}
-#pre b{font-size:min(17vw,30svh);font-variant-numeric:tabular-nums}
-@media(max-width:900px){#pre div{flex-direction:column;align-items:flex-start;gap:14px}#pre span,#pre b{font-size:22vw}}
-/* split text */
+#pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:none}
+.js #pre{display:grid;place-items:center}
+#pre span{font-size:var(--t3);overflow:hidden;position:relative;color:#ffffff30}
+#pre b{position:absolute;inset:0;color:var(--ink);clip-path:inset(0 100% 0 0)}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.04em}
-.ch{display:inline-block;will-change:transform}
-/* cursor */
-#cur{position:fixed;left:0;top:0;z-index:40;pointer-events:none;width:92px;height:92px;margin:-46px 0 0 -46px;display:none}
-#cur i{position:absolute;inset:0;border-radius:50%;background:var(--ac);transform:scale(.12);transition:transform .45s var(--ease),background-color .3s}
-#cur span{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;color:#0c0a09;opacity:0;transition:opacity .2s}
-#cur.big i{transform:none}#cur.big span{opacity:1}
-#cur.dk i{background:#0c0a09}
+.ch{display:inline-block}
+/* Play badge: only appears over videos */
+#cur{position:fixed;left:0;top:0;z-index:40;pointer-events:none;width:80px;height:80px;margin:-40px 0 0 -40px;display:none}
 .cur-on #cur{display:block}
+#cur span{display:grid;place-items:center;height:100%;border-radius:50%;background:var(--ac);color:#0d0d0d;font-weight:600;transform:scale(0);transition:transform .5s var(--ease)}
+#cur.big span{transform:none}
 body:has(.pv.open) #cur{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -215,9 +202,8 @@ body:has(.pv.open) #cur{display:none}
 <noscript><style>.js #pre{display:none}</style></noscript>
 </head>
 <body>
-<div id="pre" aria-hidden="true"><div><span class="disp">Abdullah</span><b class="disp" id="pct">0</b></div></div>
-<div id="cur" aria-hidden="true"><i></i><span>Play</span></div>
-<div id="gr" aria-hidden="true"></div>
+<div id="pre" aria-hidden="true"><span class="disp">Abdullah<b id="pct">Abdullah</b></span></div>
+<div id="cur" aria-hidden="true"><span>Play</span></div>
 
 <header><div>
   <a class="disp nm" href="#top">Abdullah</a>
@@ -226,36 +212,34 @@ body:has(.pv.open) #cur{display:none}
 
 <main id="top">
 <section class="hero" id="hero">
-  <i class="lk lk1"></i><i class="lk lk2"></i>
   <h1 class="disp"><span class="r"><span class="hw"><span>AI</span></span> <span class="hw"><span>films</span></span></span> <span class="r"><span class="hw"><span>that</span></span> <span class="hw"><span>sell.</span></span></span></h1>
-  <div class="hp hl"><div class="fl"><button class="ph v feed" data-id="1b0F6Srcmoi70NJP5YGTbk0rJqS_yGVrl" data-t="Prentiss Services" aria-label="Play a video"><span class="bz"><span class="m"><span class="strip"><img src="posters/ugc6-720.jpg" srcset="posters/ugc6-720.jpg 720w, posters/ugc6-1080.jpg 1080w, posters/ugc6-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/ugc6-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1b0F6Srcmoi70NJP5YGTbk0rJqS_yGVrl" data-t="Prentiss Services"><img src="posters/food3-720.jpg" srcset="posters/food3-720.jpg 720w, posters/food3-1080.jpg 1080w, posters/food3-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/food3-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="13epo37xG_j9npBmPZytQDIl1j7r96Z6A" data-t="Freshly Juiced"><img src="posters/ugc8-720.jpg" srcset="posters/ugc8-720.jpg 720w, posters/ugc8-1080.jpg 1080w, posters/ugc8-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/ugc8-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1GARq4A8KReVBNdfQc_bLYZ-x5SfNYCX0" data-t="Peptide Product Page"></span></span><i class="nt"></i><i class="gl"></i></span></button></div></div><div class="hp hr"><div class="fl"><button class="ph v feed" data-id="1Nk3K0C9B8kyN6kUk3Ejjczks29BUUpvL" data-t="Fire Chicken" aria-label="Play a video"><span class="bz"><span class="m"><span class="strip"><img src="posters/food4-720.jpg" srcset="posters/food4-720.jpg 720w, posters/food4-1080.jpg 1080w, posters/food4-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/food4-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1Nk3K0C9B8kyN6kUk3Ejjczks29BUUpvL" data-t="Fire Chicken"><img src="posters/gta2-720.jpg" srcset="posters/gta2-720.jpg 720w, posters/gta2-1080.jpg 1080w, posters/gta2-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/gta2-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1OOAzTXI6GvhsnBRk2bBTgzEbyIEWOMtU" data-t="The Yacht Job"><img src="posters/st3-720.jpg" srcset="posters/st3-720.jpg 720w, posters/st3-1080.jpg 1080w, posters/st3-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/st3-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1ThOb3KDjZ3hMHPiQ1kkxKS2xjtKlbR7x" data-t="The Street Cart"></span></span><i class="nt"></i><i class="gl"></i></span></button></div></div><div class="hp hm"><div class="fl"><button class="ph v feed" data-id="1rJmZgo9IVyzcRc1JRPmGPsnDZLq7iHRm" data-t="Card Box Reveal" aria-label="Play a video"><span class="bz"><span class="m"><span class="strip"><img src="posters/d3d1-720.jpg" srcset="posters/d3d1-720.jpg 720w, posters/d3d1-1080.jpg 1080w, posters/d3d1-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/d3d1-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1rJmZgo9IVyzcRc1JRPmGPsnDZLq7iHRm" data-t="Card Box Reveal"><img src="posters/gta1-720.jpg" srcset="posters/gta1-720.jpg 720w, posters/gta1-1080.jpg 1080w, posters/gta1-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/gta1-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1nktR7i-IB6-YsfNhQiKFW7EWtBqNgei-" data-t="Vice Heist"><img src="posters/ugc4-720.jpg" srcset="posters/ugc4-720.jpg 720w, posters/ugc4-1080.jpg 1080w, posters/ugc4-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/ugc4-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1QmWD4DI38_s8iMABhe5yQTuMUzu2KdFp" data-t="Street Interview"><img src="posters/st1-720.jpg" srcset="posters/st1-720.jpg 720w, posters/st1-1080.jpg 1080w, posters/st1-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/st1-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="169y5rsYbHK6vcF1ddHExMtsiGVby69Hs" data-t="The Proposal"></span></span><i class="nt"></i><i class="gl"></i></span></button></div></div>
-  <p class="hi">I'm Abdullah, an AI video editor and filmmaker. I write, generate and cut short-form video for brands.</p>
-  <div class="hc"><button class="btn mg v" data-id="16R3uvjYXBebFuyndDp8oXgKMtyVH9W3z" data-t="The Chase"><i class="tri"></i>Play a film</button></div>
+  <div class="hp hl"><div class="fl"><button class="ph v feed" data-id="1b0F6Srcmoi70NJP5YGTbk0rJqS_yGVrl" data-t="Prentiss Services" aria-label="Play a video"><span class="bz"><span class="m"><span class="strip"><img src="posters/ugc6-720.jpg" srcset="posters/ugc6-720.jpg 720w, posters/ugc6-1080.jpg 1080w, posters/ugc6-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/ugc6-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1b0F6Srcmoi70NJP5YGTbk0rJqS_yGVrl" data-t="Prentiss Services"></span></span><i class="nt"></i></span></button></div></div><div class="hp hr"><div class="fl"><button class="ph v feed" data-id="1Nk3K0C9B8kyN6kUk3Ejjczks29BUUpvL" data-t="Fire Chicken" aria-label="Play a video"><span class="bz"><span class="m"><span class="strip"><img src="posters/food4-720.jpg" srcset="posters/food4-720.jpg 720w, posters/food4-1080.jpg 1080w, posters/food4-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/food4-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1Nk3K0C9B8kyN6kUk3Ejjczks29BUUpvL" data-t="Fire Chicken"></span></span><i class="nt"></i></span></button></div></div><div class="hp hm"><div class="fl"><button class="ph v feed" data-id="1rJmZgo9IVyzcRc1JRPmGPsnDZLq7iHRm" data-t="Card Box Reveal" aria-label="Play a video"><span class="bz"><span class="m"><span class="strip"><img src="posters/d3d1-720.jpg" srcset="posters/d3d1-720.jpg 720w, posters/d3d1-1080.jpg 1080w, posters/d3d1-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/d3d1-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1rJmZgo9IVyzcRc1JRPmGPsnDZLq7iHRm" data-t="Card Box Reveal"><img src="posters/gta1-720.jpg" srcset="posters/gta1-720.jpg 720w, posters/gta1-1080.jpg 1080w, posters/gta1-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/gta1-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1nktR7i-IB6-YsfNhQiKFW7EWtBqNgei-" data-t="Vice Heist"><img src="posters/ugc4-720.jpg" srcset="posters/ugc4-720.jpg 720w, posters/ugc4-1080.jpg 1080w, posters/ugc4-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/ugc4-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="1QmWD4DI38_s8iMABhe5yQTuMUzu2KdFp" data-t="Street Interview"><img src="posters/st1-720.jpg" srcset="posters/st1-720.jpg 720w, posters/st1-1080.jpg 1080w, posters/st1-4k.jpg 2160w" sizes="(max-width:900px) 60vw, 24vw" data-hi="posters/st1-4k.jpg" width="1080" height="1920" alt="" decoding="async" data-id="169y5rsYbHK6vcF1ddHExMtsiGVby69Hs" data-t="The Proposal"></span></span><i class="nt"></i></span></button></div></div>
+  <p class="hi">AI video editor and filmmaker. I&nbsp;make short videos for brands.</p>
+  <div class="hc"><button class="btn mg v" data-id="16R3uvjYXBebFuyndDp8oXgKMtyVH9W3z" data-t="The Chase"><i></i>Play a film</button></div>
 </section>
 
 <section id="featured">
-  <div class="sh"><h2 class="disp sp">Featured work</h2><p>A UGC ad, a 3D product launch and a food edit. Press any phone to play it.</p></div>
-  <article class="pn" style="--pc:#22301a"><div class="pi"><h3 class="disp"><span class="l">Prentiss</span> <span class="l">Services</span> </h3><button class="ph v" data-id="1b0F6Srcmoi70NJP5YGTbk0rJqS_yGVrl" data-t="Prentiss Services" aria-label="Play Prentiss Services"><span class="bz"><span class="m"><img src="posters/ugc6-720.jpg" srcset="posters/ugc6-720.jpg 720w, posters/ugc6-1080.jpg 1080w, posters/ugc6-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 380px" data-hi="posters/ugc6-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><i class="nt"></i><i class="gl"></i></span></button><div class="pc"><p class="tag">UGC ad</p><p>The owner talks straight to camera, then the job speaks for itself: before, after, call to action.</p></div><i class="dm"></i></div></article><article class="pn" style="--pc:#1b1552"><div class="pi"><h3 class="disp"><span class="l">Card Box</span> <span class="l">Reveal</span> </h3><button class="ph v" data-id="1rJmZgo9IVyzcRc1JRPmGPsnDZLq7iHRm" data-t="Card Box Reveal" aria-label="Play Card Box Reveal"><span class="bz"><span class="m"><img src="posters/d3d1-720.jpg" srcset="posters/d3d1-720.jpg 720w, posters/d3d1-1080.jpg 1080w, posters/d3d1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 380px" data-hi="posters/d3d1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><i class="nt"></i><i class="gl"></i></span></button><div class="pc"><p class="tag">3D product launch</p><p>The story of a sealed box worth $1,171,200, told in 3D and landing on the CardLedger app.</p></div><i class="dm"></i></div></article><article class="pn" style="--pc:#6b2310"><div class="pi"><h3 class="disp"><span class="l">Fire</span> <span class="l">Chicken</span> </h3><button class="ph v" data-id="1Nk3K0C9B8kyN6kUk3Ejjczks29BUUpvL" data-t="Fire Chicken" aria-label="Play Fire Chicken"><span class="bz"><span class="m"><img src="posters/food4-720.jpg" srcset="posters/food4-720.jpg 720w, posters/food4-1080.jpg 1080w, posters/food4-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 380px" data-hi="posters/food4-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><i class="nt"></i><i class="gl"></i></span></button><div class="pc"><p class="tag">Food edit</p><p>Flame to plate for Madira Social, with the titles set right into the cooking.</p></div><i class="dm"></i></div></article>
+  <div class="sh"><h2 class="disp sp">Featured work</h2></div>
+  <article class="pn" style="--pc:#1b2018"><div class="pi"><h3 class="disp"><span class="l"><span>Prentiss</span></span> <span class="l"><span>Services</span></span> </h3><button class="ph v" data-id="1b0F6Srcmoi70NJP5YGTbk0rJqS_yGVrl" data-t="Prentiss Services" aria-label="Play Prentiss Services"><span class="bz"><span class="m"><img src="posters/ugc6-720.jpg" srcset="posters/ugc6-720.jpg 720w, posters/ugc6-1080.jpg 1080w, posters/ugc6-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 380px" data-hi="posters/ugc6-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><i class="nt"></i></span></button><div class="pc"><p>UGC ad</p><p class="mu">The owner talks to camera, then the work speaks.</p><button class="btn gh" aria-label="Play Prentiss Services"><i></i>Play</button></div><i class="dm"></i></div></article><article class="pn" style="--pc:#1a1a26"><div class="pi"><h3 class="disp"><span class="l"><span>Card Box</span></span> <span class="l"><span>Reveal</span></span> </h3><button class="ph v" data-id="1rJmZgo9IVyzcRc1JRPmGPsnDZLq7iHRm" data-t="Card Box Reveal" aria-label="Play Card Box Reveal"><span class="bz"><span class="m"><img src="posters/d3d1-720.jpg" srcset="posters/d3d1-720.jpg 720w, posters/d3d1-1080.jpg 1080w, posters/d3d1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 380px" data-hi="posters/d3d1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><i class="nt"></i></span></button><div class="pc"><p>3D product launch</p><p class="mu">One sealed box, told in 3D for the CardLedger app.</p><button class="btn gh" aria-label="Play Card Box Reveal"><i></i>Play</button></div><i class="dm"></i></div></article><article class="pn" style="--pc:#251b17"><div class="pi"><h3 class="disp"><span class="l"><span>Fire</span></span> <span class="l"><span>Chicken</span></span> </h3><button class="ph v" data-id="1Nk3K0C9B8kyN6kUk3Ejjczks29BUUpvL" data-t="Fire Chicken" aria-label="Play Fire Chicken"><span class="bz"><span class="m"><img src="posters/food4-720.jpg" srcset="posters/food4-720.jpg 720w, posters/food4-1080.jpg 1080w, posters/food4-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 380px" data-hi="posters/food4-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><i class="nt"></i></span></button><div class="pc"><p>Food edit</p><p class="mu">Flame to plate for Madira Social.</p><button class="btn gh" aria-label="Play Fire Chicken"><i></i>Play</button></div><i class="dm"></i></div></article>
 </section>
 
 <section id="work"><div class="pin">
-  <div class="wh"><h2 class="disp sp">Selected work</h2><div class="flt" role="toolbar" aria-label="Filter work"><button data-f="all" aria-pressed="true">All<sup>15</sup></button><button data-f="ugc" aria-pressed="false">UGC ads<sup>3</sup></button><button data-f="prod" aria-pressed="false">Product &amp; SaaS<sup>1</sup></button><button data-f="food" aria-pressed="false">Food<sup>3</sup></button><button data-f="cine" aria-pressed="false">Cinematic AI<sup>3</sup></button><button data-f="story" aria-pressed="false">Animation<sup>2</sup></button><button data-f="sport" aria-pressed="false">Sports &amp; clips<sup>2</sup></button><button data-f="event" aria-pressed="false">Events<sup>1</sup></button></div></div>
-  <ul class="trk" id="grid"><li class="cd wd" data-c="event"><button class="v" data-id="1ZEKVx2QPe2EW1SB-Lrsnh1gSivHqoS4F" data-t="The Gold Night" data-wide="1" aria-label="Play The Gold Night"><span class="m"><img src="posters/wed1w-720.jpg" srcset="posters/wed1w-720.jpg 1280w, posters/wed1w-1080.jpg 1920w, posters/wed1w-4k.jpg 3840w" sizes="(max-width:900px) 130vw, 940px" data-hi="posters/wed1w-4k.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>The Gold Night</b><span>Event film</span></span></button></li><li class="cd" data-c="sport"><button class="v" data-id="1XWLpLTINI446x1Gc7_hiO-1yirS7u9kw" data-t="5v2 Rondo" aria-label="Play 5v2 Rondo"><span class="m"><img src="posters/sport1-720.jpg" srcset="posters/sport1-720.jpg 720w, posters/sport1-1080.jpg 1080w, posters/sport1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/sport1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>5v2 Rondo</b><span>Sports edit</span></span></button></li><li class="cd" data-c="sport"><button class="v" data-id="1fkOMp6HlYjwBBLaqYcLXNYCPJbc_17AY" data-t="Speed vs Bolt" aria-label="Play Speed vs Bolt"><span class="m"><img src="posters/clip1-720.jpg" srcset="posters/clip1-720.jpg 720w, posters/clip1-1080.jpg 1080w, posters/clip1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/clip1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Speed vs Bolt</b><span>Viral clip</span></span></button></li><li class="cd" data-c="ugc"><button class="v" data-id="1QmWD4DI38_s8iMABhe5yQTuMUzu2KdFp" data-t="Street Interview" aria-label="Play Street Interview"><span class="m"><img src="posters/ugc4-720.jpg" srcset="posters/ugc4-720.jpg 720w, posters/ugc4-1080.jpg 1080w, posters/ugc4-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/ugc4-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Street Interview</b><span>UGC ad</span></span></button></li><li class="cd" data-c="cine"><button class="v" data-id="1nktR7i-IB6-YsfNhQiKFW7EWtBqNgei-" data-t="Vice Heist" aria-label="Play Vice Heist"><span class="m"><img src="posters/gta1-720.jpg" srcset="posters/gta1-720.jpg 720w, posters/gta1-1080.jpg 1080w, posters/gta1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/gta1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Vice Heist</b><span>Cinematic AI</span></span></button></li><li class="cd" data-c="story"><button class="v" data-id="169y5rsYbHK6vcF1ddHExMtsiGVby69Hs" data-t="The Proposal" aria-label="Play The Proposal"><span class="m"><img src="posters/st1-720.jpg" srcset="posters/st1-720.jpg 720w, posters/st1-1080.jpg 1080w, posters/st1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/st1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>The Proposal</b><span>Animated short</span></span></button></li><li class="cd" data-c="ugc"><button class="v" data-id="1qMG9PP6dsIjxVYsqy50yjTFV0cGDwwtY" data-t="Creator App Demo" aria-label="Play Creator App Demo"><span class="m"><img src="posters/ugc1-720.jpg" srcset="posters/ugc1-720.jpg 720w, posters/ugc1-1080.jpg 1080w, posters/ugc1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/ugc1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Creator App Demo</b><span>UGC ad</span></span></button></li><li class="cd" data-c="food"><button class="v" data-id="1g6aYIA-9fxZkRavl9TNpTHOPcfCLTBTH" data-t="Caprese Croissant" aria-label="Play Caprese Croissant"><span class="m"><img src="posters/food1-720.jpg" srcset="posters/food1-720.jpg 720w, posters/food1-1080.jpg 1080w, posters/food1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/food1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Caprese Croissant</b><span>Food &amp; beverage</span></span></button></li><li class="cd" data-c="prod"><button class="v" data-id="1iRmDT5CPUttWXfeIYoAKJ1Xe5mCdOhOB" data-t="CardLedger Launch" aria-label="Play CardLedger Launch"><span class="m"><img src="posters/saas2-720.jpg" srcset="posters/saas2-720.jpg 720w, posters/saas2-1080.jpg 1080w, posters/saas2-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/saas2-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>CardLedger Launch</b><span>SaaS launch</span></span></button></li><li class="cd" data-c="cine"><button class="v" data-id="16R3uvjYXBebFuyndDp8oXgKMtyVH9W3z" data-t="The Chase" aria-label="Play The Chase"><span class="m"><img src="posters/gta4-720.jpg" srcset="posters/gta4-720.jpg 720w, posters/gta4-1080.jpg 1080w, posters/gta4-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/gta4-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>The Chase</b><span>Cinematic AI</span></span></button></li><li class="cd" data-c="food"><button class="v" data-id="1oU4yBrwXb7VgU3CIoIBfydkzrMQroU-n" data-t="Let&#x27;s Roll" aria-label="Play Let&#x27;s Roll"><span class="m"><img src="posters/prev1-720.jpg" srcset="posters/prev1-720.jpg 720w, posters/prev1-1080.jpg 1080w, posters/prev1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/prev1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Let&#x27;s Roll</b><span>Food &amp; beverage</span></span></button></li><li class="cd" data-c="cine"><button class="v" data-id="1OOAzTXI6GvhsnBRk2bBTgzEbyIEWOMtU" data-t="The Yacht Job" aria-label="Play The Yacht Job"><span class="m"><img src="posters/gta2-720.jpg" srcset="posters/gta2-720.jpg 720w, posters/gta2-1080.jpg 1080w, posters/gta2-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/gta2-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>The Yacht Job</b><span>Cinematic AI</span></span></button></li><li class="cd" data-c="ugc"><button class="v" data-id="1GARq4A8KReVBNdfQc_bLYZ-x5SfNYCX0" data-t="Peptide Product Page" aria-label="Play Peptide Product Page"><span class="m"><img src="posters/ugc8-720.jpg" srcset="posters/ugc8-720.jpg 720w, posters/ugc8-1080.jpg 1080w, posters/ugc8-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/ugc8-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Peptide Product Page</b><span>UGC ad</span></span></button></li><li class="cd" data-c="food"><button class="v" data-id="13epo37xG_j9npBmPZytQDIl1j7r96Z6A" data-t="Freshly Juiced" aria-label="Play Freshly Juiced"><span class="m"><img src="posters/food3-720.jpg" srcset="posters/food3-720.jpg 720w, posters/food3-1080.jpg 1080w, posters/food3-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/food3-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Freshly Juiced</b><span>Food &amp; beverage</span></span></button></li><li class="cd" data-c="story"><button class="v" data-id="1ThOb3KDjZ3hMHPiQ1kkxKS2xjtKlbR7x" data-t="The Street Cart" aria-label="Play The Street Cart"><span class="m"><img src="posters/st3-720.jpg" srcset="posters/st3-720.jpg 720w, posters/st3-1080.jpg 1080w, posters/st3-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/st3-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>The Street Cart</b><span>Animated short</span></span></button></li></ul>
+  <div class="wh"><h2 class="disp sp">Selected work</h2><div class="flt" role="toolbar" aria-label="Filter work"><button data-f="all" aria-pressed="true">All</button><button data-f="ugc" aria-pressed="false">UGC</button><button data-f="prod" aria-pressed="false">Product</button><button data-f="food" aria-pressed="false">Food</button><button data-f="cine" aria-pressed="false">Cinematic</button><button data-f="story" aria-pressed="false">Animation</button><button data-f="sport" aria-pressed="false">Sports</button><button data-f="event" aria-pressed="false">Events</button></div></div>
+  <ul class="trk" id="grid"><li class="cd wd" data-c="event"><button class="v" data-id="1ZEKVx2QPe2EW1SB-Lrsnh1gSivHqoS4F" data-t="The Gold Night" data-wide="1" aria-label="Play The Gold Night"><span class="m"><img src="posters/wed1w-720.jpg" srcset="posters/wed1w-720.jpg 1280w, posters/wed1w-1080.jpg 1920w, posters/wed1w-4k.jpg 3840w" sizes="(max-width:900px) 130vw, 940px" data-hi="posters/wed1w-4k.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>The Gold Night</b><span>Event film</span></span></button></li><li class="cd" data-c="sport"><button class="v" data-id="1XWLpLTINI446x1Gc7_hiO-1yirS7u9kw" data-t="5v2 Rondo" aria-label="Play 5v2 Rondo"><span class="m"><img src="posters/sport1-720.jpg" srcset="posters/sport1-720.jpg 720w, posters/sport1-1080.jpg 1080w, posters/sport1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/sport1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>5v2 Rondo</b><span>Sports edit</span></span></button></li><li class="cd" data-c="sport"><button class="v" data-id="1fkOMp6HlYjwBBLaqYcLXNYCPJbc_17AY" data-t="Speed vs Bolt" aria-label="Play Speed vs Bolt"><span class="m"><img src="posters/clip1-720.jpg" srcset="posters/clip1-720.jpg 720w, posters/clip1-1080.jpg 1080w, posters/clip1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/clip1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Speed vs Bolt</b><span>Viral clip</span></span></button></li><li class="cd" data-c="ugc"><button class="v" data-id="1QmWD4DI38_s8iMABhe5yQTuMUzu2KdFp" data-t="Street Interview" aria-label="Play Street Interview"><span class="m"><img src="posters/ugc4-720.jpg" srcset="posters/ugc4-720.jpg 720w, posters/ugc4-1080.jpg 1080w, posters/ugc4-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/ugc4-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Street Interview</b><span>UGC ad</span></span></button></li><li class="cd" data-c="cine"><button class="v" data-id="1nktR7i-IB6-YsfNhQiKFW7EWtBqNgei-" data-t="Vice Heist" aria-label="Play Vice Heist"><span class="m"><img src="posters/gta1-720.jpg" srcset="posters/gta1-720.jpg 720w, posters/gta1-1080.jpg 1080w, posters/gta1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/gta1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Vice Heist</b><span>Cinematic AI</span></span></button></li><li class="cd" data-c="story"><button class="v" data-id="169y5rsYbHK6vcF1ddHExMtsiGVby69Hs" data-t="The Proposal" aria-label="Play The Proposal"><span class="m"><img src="posters/st1-720.jpg" srcset="posters/st1-720.jpg 720w, posters/st1-1080.jpg 1080w, posters/st1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/st1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>The Proposal</b><span>Animated short</span></span></button></li><li class="cd" data-c="ugc"><button class="v" data-id="1qMG9PP6dsIjxVYsqy50yjTFV0cGDwwtY" data-t="Creator App Demo" aria-label="Play Creator App Demo"><span class="m"><img src="posters/ugc1-720.jpg" srcset="posters/ugc1-720.jpg 720w, posters/ugc1-1080.jpg 1080w, posters/ugc1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/ugc1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Creator App Demo</b><span>UGC ad</span></span></button></li><li class="cd" data-c="food"><button class="v" data-id="1g6aYIA-9fxZkRavl9TNpTHOPcfCLTBTH" data-t="Caprese Croissant" aria-label="Play Caprese Croissant"><span class="m"><img src="posters/food1-720.jpg" srcset="posters/food1-720.jpg 720w, posters/food1-1080.jpg 1080w, posters/food1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/food1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Caprese Croissant</b><span>Food edit</span></span></button></li><li class="cd" data-c="prod"><button class="v" data-id="1iRmDT5CPUttWXfeIYoAKJ1Xe5mCdOhOB" data-t="CardLedger Launch" aria-label="Play CardLedger Launch"><span class="m"><img src="posters/saas2-720.jpg" srcset="posters/saas2-720.jpg 720w, posters/saas2-1080.jpg 1080w, posters/saas2-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/saas2-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>CardLedger Launch</b><span>SaaS launch</span></span></button></li><li class="cd" data-c="cine"><button class="v" data-id="16R3uvjYXBebFuyndDp8oXgKMtyVH9W3z" data-t="The Chase" aria-label="Play The Chase"><span class="m"><img src="posters/gta4-720.jpg" srcset="posters/gta4-720.jpg 720w, posters/gta4-1080.jpg 1080w, posters/gta4-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/gta4-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>The Chase</b><span>Cinematic AI</span></span></button></li><li class="cd" data-c="food"><button class="v" data-id="1oU4yBrwXb7VgU3CIoIBfydkzrMQroU-n" data-t="Let&#x27;s Roll" aria-label="Play Let&#x27;s Roll"><span class="m"><img src="posters/prev1-720.jpg" srcset="posters/prev1-720.jpg 720w, posters/prev1-1080.jpg 1080w, posters/prev1-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/prev1-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Let&#x27;s Roll</b><span>Food edit</span></span></button></li><li class="cd" data-c="cine"><button class="v" data-id="1OOAzTXI6GvhsnBRk2bBTgzEbyIEWOMtU" data-t="The Yacht Job" aria-label="Play The Yacht Job"><span class="m"><img src="posters/gta2-720.jpg" srcset="posters/gta2-720.jpg 720w, posters/gta2-1080.jpg 1080w, posters/gta2-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/gta2-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>The Yacht Job</b><span>Cinematic AI</span></span></button></li><li class="cd" data-c="ugc"><button class="v" data-id="1GARq4A8KReVBNdfQc_bLYZ-x5SfNYCX0" data-t="Peptide Product Page" aria-label="Play Peptide Product Page"><span class="m"><img src="posters/ugc8-720.jpg" srcset="posters/ugc8-720.jpg 720w, posters/ugc8-1080.jpg 1080w, posters/ugc8-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/ugc8-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Peptide Product Page</b><span>UGC ad</span></span></button></li><li class="cd" data-c="food"><button class="v" data-id="13epo37xG_j9npBmPZytQDIl1j7r96Z6A" data-t="Freshly Juiced" aria-label="Play Freshly Juiced"><span class="m"><img src="posters/food3-720.jpg" srcset="posters/food3-720.jpg 720w, posters/food3-1080.jpg 1080w, posters/food3-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/food3-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>Freshly Juiced</b><span>Food edit</span></span></button></li><li class="cd" data-c="story"><button class="v" data-id="1ThOb3KDjZ3hMHPiQ1kkxKS2xjtKlbR7x" data-t="The Street Cart" aria-label="Play The Street Cart"><span class="m"><img src="posters/st3-720.jpg" srcset="posters/st3-720.jpg 720w, posters/st3-1080.jpg 1080w, posters/st3-4k.jpg 2160w" sizes="(max-width:900px) 70vw, 340px" data-hi="posters/st3-4k.jpg" width="1080" height="1920" alt="" loading="lazy" decoding="async"></span><span class="cap"><b>The Street Cart</b><span>Animated short</span></span></button></li></ul>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
 </div></section>
 
 <section id="services">
-  <div class="sh"><h2 class="disp sp">Services</h2><p>One editor from idea to final export, so nothing gets lost between freelancers.</p></div>
-  <ul class="svc"><li data-k="0"><h3 class="disp">UGC ads</h3><p>AI creators who talk, demo and react like real customers. Strong first-second hooks, burned-in captions, cut for Meta and TikTok.</p></li><li data-k="1"><h3 class="disp">Cinematic AI</h3><p>Story-led sequences with real camera language. Brand films that play like a trailer.</p></li><li data-k="2"><h3 class="disp">Product &amp; SaaS</h3><p>3D product reveals, app demos and launch edits that make a release feel like an event.</p></li><li data-k="3"><h3 class="disp">Food &amp; beverage</h3><p>Macro shots, pours and sizzle, cut tight to music for menus, launches and delivery apps.</p></li><li data-k="4"><h3 class="disp">Animated shorts</h3><p>Character-driven stories built for retention and shares.</p></li><li data-k="5"><h3 class="disp">Events &amp; long-form</h3><p>Events and YouTube edits with grading, sound design and pacing that holds.</p></li></ul>
+  <div class="sh"><h2 class="disp sp">Services</h2></div>
+  <ul class="svc"><li data-k="0"><h3 class="disp">UGC ads</h3><p>AI creators who talk, demo and react like real customers.</p></li><li data-k="1"><h3 class="disp">Cinematic AI</h3><p>Brand films that play like a trailer.</p></li><li data-k="2"><h3 class="disp">Product &amp; SaaS</h3><p>3D reveals, app demos and launch edits.</p></li><li data-k="3"><h3 class="disp">Food &amp; beverage</h3><p>Macro shots, pours and sizzle, cut to music.</p></li><li data-k="4"><h3 class="disp">Animated shorts</h3><p>Short stories led by characters.</p></li><li data-k="5"><h3 class="disp">Events &amp; long-form</h3><p>Event films and YouTube edits, graded and scored.</p></li></ul>
   <div id="pk" aria-hidden="true"><img src="posters/ugc4-720.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><img src="posters/gta1-720.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><img src="posters/saas2-720.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><img src="posters/food1-720.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><img src="posters/st3-720.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"><img src="posters/wed1-720.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
 </section>
 
-<section class="how"><h2 class="disp sp">How I work</h2><ol><li><h3>Brief</h3><p>Product, audience, platform. I reply with hooks and angles.</p></li><li><h3>Script &amp; look</h3><p>Script, shot list and visual style signed off before anything is generated.</p></li><li><h3>Make</h3><p>AI footage, voice, music, captions and motion graphics, edited for retention.</p></li><li><h3>Deliver</h3><p>9:16, 1:1 and 16:9 exports, plus hook variations to test.</p></li></ol></section>
+<section class="how"><h2 class="disp sp">How I work</h2><ol><li><h3>Brief</h3><p>You send the product. I reply with hooks.</p></li><li><h3>Script &amp; look</h3><p>You approve the script and style first.</p></li><li><h3>Make</h3><p>Footage, voice, music and captions, cut together.</p></li><li><h3>Deliver</h3><p>Every format you need, with hook variations.</p></li></ol></section>
 
 <section id="contact">
   <h2 class="disp sp">Let's make<br>something</h2>
-  <div><a class="mail mg" href="mailto:abdullahfida645@gmail.com">abdullahfida645@gmail.com</a></div>
-  <div class="cl"><a class="btn mg" href="https://wa.me/923074972166" target="_blank" rel="noopener">WhatsApp +92 307 4972166</a></div>
+  <div class="ct"><a class="mail" href="mailto:abdullahfida645@gmail.com">abdullahfida645@gmail.com</a><div class="cl"><a class="btn mg" href="https://wa.me/923074972166" target="_blank" rel="noopener">WhatsApp +92 307 4972166</a></div></div>
   <footer class="ft"><span>© <span id="yr">2026</span> Abdullah</span><a href="#top">Back to top</a></footer>
 </section>
 </main>

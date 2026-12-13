@@ -27,39 +27,39 @@ WORK = [
     ("cine", "Cinematic AI", "gta1", "Vice Heist", "1nktR7i-IB6-YsfNhQiKFW7EWtBqNgei-"),
     ("story", "Animated short", "st1", "The Proposal", "169y5rsYbHK6vcF1ddHExMtsiGVby69Hs"),
     ("ugc", "UGC ad", "ugc1", "Creator App Demo", "1qMG9PP6dsIjxVYsqy50yjTFV0cGDwwtY"),
-    ("food", "Food & beverage", "food1", "Caprese Croissant", "1g6aYIA-9fxZkRavl9TNpTHOPcfCLTBTH"),
+    ("food", "Food edit", "food1", "Caprese Croissant", "1g6aYIA-9fxZkRavl9TNpTHOPcfCLTBTH"),
     ("prod", "SaaS launch", "saas2", "CardLedger Launch", "1iRmDT5CPUttWXfeIYoAKJ1Xe5mCdOhOB"),
     ("cine", "Cinematic AI", "gta4", "The Chase", "16R3uvjYXBebFuyndDp8oXgKMtyVH9W3z"),
-    ("food", "Food & beverage", "prev1", "Let's Roll", "1oU4yBrwXb7VgU3CIoIBfydkzrMQroU-n"),
+    ("food", "Food edit", "prev1", "Let's Roll", "1oU4yBrwXb7VgU3CIoIBfydkzrMQroU-n"),
     ("cine", "Cinematic AI", "gta2", "The Yacht Job", "1OOAzTXI6GvhsnBRk2bBTgzEbyIEWOMtU"),
     ("ugc", "UGC ad", "ugc8", "Peptide Product Page", "1GARq4A8KReVBNdfQc_bLYZ-x5SfNYCX0"),
-    ("food", "Food & beverage", "food3", "Freshly Juiced", "13epo37xG_j9npBmPZytQDIl1j7r96Z6A"),
+    ("food", "Food edit", "food3", "Freshly Juiced", "13epo37xG_j9npBmPZytQDIl1j7r96Z6A"),
     ("story", "Animated short", "st3", "The Street Cart", "1ThOb3KDjZ3hMHPiQ1kkxKS2xjtKlbR7x"),
 ]
 WIDE = {"wed1"}  # 16:9 videos, opened in a wide player
-FILTERS = [("all", "All"), ("ugc", "UGC ads"), ("prod", "Product & SaaS"), ("food", "Food"), ("cine", "Cinematic AI"), ("story", "Animation"), ("sport", "Sports & clips"), ("event", "Events")]
+FILTERS = [("all", "All"), ("ugc", "UGC"), ("prod", "Product"), ("food", "Food"), ("cine", "Cinematic"), ("story", "Animation"), ("sport", "Sports"), ("event", "Events")]
 # Featured panels: background colour and one line of copy, keyed by still name
 PANELS = {
-    "ugc6": ("#22301a", "The owner talks straight to camera, then the job speaks for itself: before, after, call to action."),
-    "d3d1": ("#1b1552", "The story of a sealed box worth $1,171,200, told in 3D and landing on the CardLedger app."),
-    "food4": ("#6b2310", "Flame to plate for Madira Social, with the titles set right into the cooking."),
+    "ugc6": ("#1b2018", "The owner talks to camera, then the work speaks."),
+    "d3d1": ("#1a1a26", "One sealed box, told in 3D for the CardLedger app."),
+    "food4": ("#251b17", "Flame to plate for Madira Social."),
 }
-# What the three hero phones swipe through: left, centre, right
-PHONES = [["ugc6", "food3", "ugc8"], ["d3d1", "gta1", "ugc4", "st1"], ["food4", "gta2", "st3"]]
+# Hero phones: left, centre (swipes through its list), right
+PHONES = [["ugc6"], ["d3d1", "gta1", "ugc4", "st1"], ["food4"]]
 # (name, text, still shown next to the cursor)
 SERVICES = [
-    ("UGC ads", "AI creators who talk, demo and react like real customers. Strong first-second hooks, burned-in captions, cut for Meta and TikTok.", "ugc4"),
-    ("Cinematic AI", "Story-led sequences with real camera language. Brand films that play like a trailer.", "gta1"),
-    ("Product & SaaS", "3D product reveals, app demos and launch edits that make a release feel like an event.", "saas2"),
-    ("Food & beverage", "Macro shots, pours and sizzle, cut tight to music for menus, launches and delivery apps.", "food1"),
-    ("Animated shorts", "Character-driven stories built for retention and shares.", "st3"),
-    ("Events & long-form", "Events and YouTube edits with grading, sound design and pacing that holds.", "wed1"),
+    ("UGC ads", "AI creators who talk, demo and react like real customers.", "ugc4"),
+    ("Cinematic AI", "Brand films that play like a trailer.", "gta1"),
+    ("Product & SaaS", "3D reveals, app demos and launch edits.", "saas2"),
+    ("Food & beverage", "Macro shots, pours and sizzle, cut to music.", "food1"),
+    ("Animated shorts", "Short stories led by characters.", "st3"),
+    ("Events & long-form", "Event films and YouTube edits, graded and scored.", "wed1"),
 ]
 STEPS = [
-    ("Brief", "Product, audience, platform. I reply with hooks and angles."),
-    ("Script & look", "Script, shot list and visual style signed off before anything is generated."),
-    ("Make", "AI footage, voice, music, captions and motion graphics, edited for retention."),
-    ("Deliver", "9:16, 1:1 and 16:9 exports, plus hook variations to test."),
+    ("Brief", "You send the product. I reply with hooks."),
+    ("Script & look", "You approve the script and style first."),
+    ("Make", "Footage, voice, music and captions, cut together."),
+    ("Deliver", "Every format you need, with hook variations."),
 ]
 INFO = {w[2]: w for w in FEATURED + WORK}
 
@@ -78,7 +78,7 @@ def data(w):
 
 
 def phone(inner):
-    return f'<span class="bz"><span class="m">{inner}</span><i class="nt"></i><i class="gl"></i></span>'
+    return f'<span class="bz"><span class="m">{inner}</span><i class="nt"></i></span>'
 
 
 def hero_phone(names, cls):
@@ -90,10 +90,10 @@ def hero_phone(names, cls):
 
 def panel(w):
     colour, text = PANELS[w[2]]
-    words = "".join(f"<span class=\"l\">{e(x)}</span> " for x in (w[3].rsplit(" ", 1)))
+    words = "".join(f"<span class=\"l\"><span>{e(x)}</span></span> " for x in (w[3].rsplit(" ", 1)))
     return (f'<article class="pn" style="--pc:{colour}"><div class="pi"><h3 class="disp">{words}</h3>'
             f'<button class="ph v" {data(w)} aria-label="Play {e(w[3])}">{phone(pic(w[2], "(max-width:900px) 70vw, 380px"))}</button>'
-            f'<div class="pc"><p class="tag">{e(w[1])}</p><p>{e(text)}</p></div><i class="dm"></i></div></article>')
+            f'<div class="pc"><p>{e(w[1])}</p><p class="mu">{e(text)}</p><button class="btn gh" aria-label="Play {e(w[3])}"><i></i>Play</button></div><i class="dm"></i></div></article>')
 
 
 def card(w):
@@ -114,14 +114,13 @@ def contacts():
     return "".join(f'<a class="btn mg" href="{e(h)}" {ext}>{e(t)}</a>' for h, t in rows)
 
 
-counts = {f: (len(WORK) if f == "all" else sum(1 for w in WORK if w[0] == f)) for f, _ in FILTERS}
 html_out = open(os.path.join(D, "template.html")).read()
 rep = {
     "__NAME__": e(SITE["name"]), "__ROLE__": e(SITE["role"]), "__EMAIL__": e(SITE["email"]), "__URL__": e(SITE["url"]),
     "__CONTACTS__": contacts(),
     "__PHONES__": hero_phone(PHONES[0], "hl") + hero_phone(PHONES[2], "hr") + hero_phone(PHONES[1], "hm"),
     "__PANELS__": "".join(panel(w) for w in FEATURED),
-    "__FILTERS__": "".join(f'<button data-f="{f}" aria-pressed="{str(f == "all").lower()}">{e(n)}<sup>{counts[f]}</sup></button>' for f, n in FILTERS),
+    "__FILTERS__": "".join(f'<button data-f="{f}" aria-pressed="{str(f == "all").lower()}">{e(n)}</button>' for f, n in FILTERS),
     "__WORK__": "".join(card(w) for w in WORK),
     "__SERVICES__": "".join(f'<li data-k="{k}"><h3 class="disp">{e(a)}</h3><p>{e(b)}</p></li>' for k, (a, b, _) in enumerate(SERVICES)),
     "__PEEK__": "".join(f'<img src="posters/{p}-720.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">' for _, _, p in SERVICES),
