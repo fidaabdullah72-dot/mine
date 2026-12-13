@@ -60,44 +60,74 @@ if (lenis) lenis.on('scroll', e => onScroll(e.scroll)); else addEventListener('s
 
 /* ---------- player: the still grows into the Google Drive player ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let lastBtn = null, fly = null;
+/* Chrome, Edge and Android let the video start from the visitor's click. Safari and Firefox can block that and leave a black
+   frame, so there the normal Drive player is used and its own play button is pressed. */
+const auto = !!navigator.userAgentData;
+const slow = $('#slow');
+let lastBtn = null, fly = null, pl = null, slowT = 0, quiet = false;
+const info = b => {
+  const feed = b.classList.contains('feed'), img = feed ? b.querySelectorAll('img')[+b.dataset.i || 0] : b.querySelector('.m img');
+  const d = feed ? img.dataset : b.dataset;
+  return { img, id: encodeURIComponent(d.id), t: d.t, wide: !!d.wide };
+};
+/* Puts the one and only player in the box. Pointing at a card does this early, hidden, so Google's files are ready by the click. */
+function load(v, play) {
+  if (pl && pl.id === v.id && pl.play === play) return;
+  box.innerHTML = `<iframe src="https://drive.google.com/file/d/${v.id}/preview${play ? '?autoplay=1' : ''}" allow="autoplay; fullscreen" allowfullscreen title="${esc(v.t)}"></iframe><div class="cv">${v.img ? `<img class="wait" src="${esc(v.img.currentSrc || v.img.src)}" alt="">` : ''}<i class="ld"></i><span class="lt" role="status">Loading video</span></div>`;
+  const fr = box.querySelector('iframe');
+  pl = { id: v.id, play, fr };
+  /* The still and spinner lie on top of the player: browsers slow down players that are hidden. */
+  fr.addEventListener('load', () => setTimeout(() => fr.classList.add('on'), play ? 1000 : 500), { once: true });
+}
+const isOpen = () => pv.classList.contains('open');
+const warm = b => { if (!isOpen()) load(info(b), false); };
 function open(b) {
   lastBtn = b;
-  const img = b.classList.contains('feed') ? b.querySelectorAll('img')[+b.dataset.i || 0] : b.querySelector('.m img');
-  const d = b.classList.contains('feed') ? img.dataset : b.dataset;
-  const wide = !!d.wide, id = encodeURIComponent(d.id);
+  const v = info(b), { img, wide } = v;
   const h = wide ? Math.min(innerWidth * 0.92, 1400, (innerHeight - 100) * 16 / 9) * 9 / 16 : Math.min(innerHeight * 0.86, 960, (innerWidth - 32) * 16 / 9);
   const w = wide ? h * 16 / 9 : h * 9 / 16;
   box.style.width = w + 'px'; box.style.height = h + 'px';
-  $('#pvt').textContent = d.t;
-  const src = img && esc(img.currentSrc || img.src);
-  box.innerHTML = `${img ? `<img class="wait" src="${src}" alt="">` : ''}<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(d.t)}"></iframe>`;
-  const fr = box.querySelector('iframe');
-  fr.addEventListener('load', () => setTimeout(() => fr.classList.add('on'), 1800), { once: true });
+  $('#pvt').textContent = v.t;
+  load(v, auto && !!navigator.userActivation?.hasBeenActive);
+  slow.href = `https://drive.google.com/file/d/${v.id}/view`;
+  /* Until Google reports "loaded" its player is an empty black box, so the still stays on top, but never longer than this */
+  const fr = pl.fr; setTimeout(() => fr.classList.add('on'), 10000);
+  clearTimeout(slowT); slowT = setTimeout(() => slow.classList.add('on'), 8000);
   lenis && lenis.stop(); document.body.style.overflow = 'hidden';
   pv.classList.add('open');
   if (move && img) {
     const r = b.querySelector('.m').getBoundingClientRect();
-    const end = { left: (innerWidth - w) / 2, top: 68 + (innerHeight - 92 - h) / 2 };
-    fly = document.createElement('div'); fly.className = 'fly'; fly.innerHTML = `<img src="${src}" alt="">`;
+    const end = { left: (innerWidth - w) / 2, top: 72 + (innerHeight - 96 - h) / 2 };
+    fly = document.createElement('div'); fly.className = 'fly'; fly.innerHTML = `<img src="${esc(img.currentSrc || img.src)}" alt="">`;
     document.body.append(fly);
     gsap.set(box, { opacity: 0 });
-    gsap.fromTo(fly, { left: r.left, top: r.top, width: r.width, height: r.height }, { ...end, width: w, height: h, duration: 0.85, ease: 'expo.inOut',
+    gsap.fromTo(fly, { left: r.left, top: r.top, width: r.width, height: r.height }, { ...end, width: w, height: h, duration: 0.6, ease: 'expo.out',
       onComplete: () => { gsap.set(box, { opacity: 1 }); fly && fly.remove(); fly = null; } });
   } else box.style.opacity = 1;
   $('#pvx').focus({ preventScroll: true });
 }
 function close() {
   pv.classList.remove('open'); document.body.style.overflow = ''; lenis && lenis.start();
+  clearTimeout(slowT); slow.classList.remove('on');
   if (fly) { gsap.killTweensOf(fly); fly.remove(); fly = null; }
-  setTimeout(() => { if (!pv.classList.contains('open')) box.innerHTML = ''; }, 450);
-  lastBtn && lastBtn.focus({ preventScroll: true });
+  const fr = box.querySelector('iframe'); if (fr) fr.remove(); /* stops the sound at once */
+  pl = null;
+  quiet = true; lastBtn && lastBtn.focus({ preventScroll: true }); /* nothing loads again until the pointer really moves */
+  addEventListener('pointermove', () => { quiet = false; }, { once: true });
 }
-$$('.v').forEach(b => b.addEventListener('click', () => open(b)));
-$$('.gh').forEach(b => b.addEventListener('click', () => open(b.closest('.pn').querySelector('.ph'))));
+const players = [...$$('.v').map(b => [b, b]), ...$$('.gh').map(b => [b, b.closest('.pn').querySelector('.ph')])];
+players.forEach(([el, b]) => {
+  let t = 0;
+  /* wait until the pointer rests on the card and the page is not moving, so warming never disturbs scrolling */
+  const rest = () => { t = setTimeout(() => lenis && lenis.isScrolling ? rest() : warm(b), 140); };
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !quiet) rest(); });
+  el.addEventListener('pointerleave', () => clearTimeout(t));
+  el.addEventListener('focus', () => { if (!quiet && el.matches(':focus-visible')) warm(b); });
+  el.addEventListener('click', () => { clearTimeout(t); open(b); });
+});
 $('#pvx').addEventListener('click', close);
 pv.addEventListener('click', e => { if (e.target === pv) close(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && pv.classList.contains('open')) close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) close(); });
 
 /* ---------- work gallery ---------- */
 const trk = $('#grid'), bar = $('#bar'), items = $$('#grid li'), fb = $$('.flt button');
@@ -182,7 +212,20 @@ else {
     /* keyboard: bring a focused card into view */
     const foc = e => { const li = e.target.closest('.cd'); if (li && e.target.matches(':focus-visible')) { trk.parentNode.scrollLeft = 0; go(gal.start + Math.min(dist(), Math.max(0, li.offsetLeft - innerWidth / 3)), { duration: 0.6 }); } };
     trk.addEventListener('focusin', foc);
-    return () => { gal = null; trk.removeEventListener('focusin', foc); swipe(); };
+    /* when scrolling stops, settle so a card starts exactly on the left margin and no title is cut */
+    let st = 0, from = gal.scroll();
+    const settle = () => {
+      const y = gal.scroll();
+      if (y <= gal.start || y >= gal.end - 2 || isOpen()) { from = y; return; }
+      const on = items.filter(li => !li.classList.contains('off')), x0 = on[0].offsetLeft, pos = y - gal.start;
+      const stops = [...on.map(li => li.offsetLeft - x0).filter(p => p < dist()), dist()];
+      const fwd = y >= from, i = stops.findIndex(p => p > pos), a = stops[i - 1], b = stops[i];
+      const k = (pos - a) / (b - a), to = fwd ? (k > 0.12 ? b : a) : (k < 0.88 ? a : b);
+      from = gal.start + to;
+      if (Math.abs(to - pos) > 2) lenis.scrollTo(from, { duration: 0.7 });
+    };
+    const still0 = lenis && lenis.on('scroll', () => { clearTimeout(st); st = setTimeout(settle, 160); });
+    return () => { gal = null; clearTimeout(st); still0 && still0(); trk.removeEventListener('focusin', foc); swipe(); };
   });
   mm.add('(max-width:900px)', () => { gal = null; swipe(); });
 
@@ -204,13 +247,6 @@ else {
       el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * 0.25); qy((e.clientY - r.top - r.height / 2) * 0.35); });
       el.addEventListener('pointerleave', () => { qx(0); qy(0); });
     });
-
-    /* cursor */
-    root.classList.add('cur-on');
-    const cur = $('#cur'), cx = gsap.quickTo(cur, 'x', { duration: 0.3, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: 0.3, ease: 'power3' });
-    gsap.set(cur, { x: -100, y: -100 });
-    addEventListener('pointermove', e => { cx(e.clientX); cy(e.clientY); }, { passive: true });
-    $$('.v .m').forEach(m => { const b = m.closest('.v'); b.addEventListener('pointerenter', () => cur.classList.add('big')); b.addEventListener('pointerleave', () => cur.classList.remove('big')); });
   }
   addEventListener('load', () => ScrollTrigger.refresh());
   document.fonts.ready.then(() => ScrollTrigger.refresh());

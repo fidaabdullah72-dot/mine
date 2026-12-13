@@ -7,10 +7,13 @@
 <meta name="description" content="__NAME__, __ROLE__. UGC ads, cinematic AI films, product launches and food content for brands.">
 <meta property="og:title" content="__NAME__ · AI video editor">
 <meta property="og:description" content="UGC ads, cinematic AI films, product launches and food content for brands.">
-<meta property="og:image" content="__URL__/posters/wed1w-1080.jpg">
+<meta property="og:image" content="__URL__/posters/wed1g-1080.jpg">
 <meta property="og:url" content="__URL__">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://drive.google.com">
+<link rel="preconnect" href="https://youtube.googleapis.com">
+<link rel="dns-prefetch" href="https://drive.usercontent.google.com"><link rel="dns-prefetch" href="https://video.google.com"><link rel="dns-prefetch" href="https://www.gstatic.com"><link rel="dns-prefetch" href="https://lh3.googleusercontent.com">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -112,17 +115,19 @@ header nav a:hover{color:var(--ac)}
 /* work */
 #work{position:relative;background:var(--bg);z-index:1}
 .pin{height:100svh;min-height:600px;display:flex;flex-direction:column;padding-block:clamp(88px,12svh,120px) clamp(32px,6svh,56px);overflow:hidden}
-.wh{display:flex;align-items:end;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;padding-inline:var(--pad)}
-.flt{display:flex;gap:24px;font-weight:500}
+.wh{display:flex;align-items:end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding-inline:var(--pad)}
+.flt{display:flex;gap:clamp(18px,1.6vw,24px);font-weight:500}
 .flt button{min-height:44px;color:var(--mu);transition:color .3s;white-space:nowrap}
 .flt button:hover{color:var(--ink)}
 .flt button[aria-pressed=true]{color:var(--ac)}
 .trk{--ch:min(54svh,600px);display:flex;gap:24px;padding-inline:var(--pad);margin-block:auto;width:max-content;will-change:transform}
+@media(max-width:1199px){.trk{--ch:min(46svh,600px)}}
 .cd{width:calc(var(--ch)*.5625);flex:none}
-.cd.wd{width:calc(var(--ch)*1.7778)}
+.cd.wd{width:calc(var(--ch)*2)}
+.cd.wd img{object-position:63% 50%}
 .cd.off{display:none}
 .cd .v{display:block;width:100%;border-radius:var(--r)}
-.cd .m{display:block;height:var(--ch);overflow:hidden;border-radius:var(--r);background:#1b1b1b}
+.cd .m{display:block;position:relative;height:var(--ch);overflow:hidden;border-radius:var(--r);background:#1b1b1b}
 .cd img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 @media(hover:hover){.cd .v:hover img{transform:scale(1.04)}}
 .cap{display:flex;justify-content:space-between;gap:16px;padding-top:16px;white-space:nowrap}
@@ -176,7 +181,15 @@ header nav a:hover{color:var(--ac)}
 .pv{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:72px 16px 24px;background:#0d0d0d;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .pv.open{opacity:1;visibility:visible;transition:opacity .4s}
 .pv .box{position:relative;max-width:100%;border-radius:var(--r);overflow:hidden;background:#000}
-.pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s}.pv iframe.on{opacity:1}
+.pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pv .ld{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #ffffff40;border-top-color:#fff;background:#0d0d0d80;background-clip:padding-box;animation:ld .9s linear infinite}
+@keyframes ld{to{transform:rotate(1turn)}}
+.pv .cv{position:absolute;inset:0;pointer-events:none;transition:opacity .4s}.pv iframe.on~.cv{opacity:0}.pv iframe.on~.cv .ld{animation:none}
+.pv .lt{position:absolute;inset:calc(50% + 44px) 0 auto;text-align:center;font-weight:500;text-shadow:0 1px 12px #000,0 0 3px #000}
+#pvt{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:16px}
+.pv .top button,.pv .slow{flex:none}
+.pv .slow{display:flex;align-items:center;min-height:44px;margin-left:auto;margin-right:24px;color:var(--mu);font-size:15px;text-decoration:underline;text-underline-offset:4px;opacity:0;visibility:hidden;transition:opacity .4s,color .3s}
+.pv .slow.on{opacity:1;visibility:visible}.pv .slow:hover{color:var(--ink)}
 .pv .wait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pv .top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad);height:72px;font-weight:500}
 .pv .top button{min-height:44px;transition:color .3s}.pv .top button:hover{color:var(--ac)}
@@ -190,20 +203,18 @@ html.lenis,html.lenis body{height:auto}.lenis-stopped{overflow:hidden}
 #pre b{position:absolute;inset:0;color:var(--ink);clip-path:inset(0 100% 0 0)}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.04em}
 .ch{display:inline-block}
-/* Play badge: only appears over videos */
-#cur{position:fixed;left:0;top:0;z-index:40;pointer-events:none;width:80px;height:80px;margin:-40px 0 0 -40px;display:none}
-.cur-on #cur{display:block}
-#cur span{display:grid;place-items:center;height:100%;border-radius:50%;background:var(--ac);color:#0d0d0d;font-weight:600;transform:scale(0);transition:transform .5s var(--ease)}
-#cur.big span{transform:none}
-body:has(.pv.open) #cur{display:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Play badge: always in the exact centre of the still */
+.pb{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#0d0d0da6;box-shadow:inset 0 0 0 1px #ffffff4d;transition:background-color .3s,opacity .3s}
+.pb::after{content:"";position:absolute;left:26px;top:22px;border-left:17px solid var(--ink);border-block:10px solid transparent}
+.bz .pb{opacity:0}
+@media(hover:hover){.v:hover .pb{background:var(--ac);opacity:1}.v:hover .pb::after{border-left-color:#0d0d0d}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pv .ld{animation:ld 1.6s linear infinite!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <noscript><style>.js #pre{display:none}</style></noscript>
 </head>
 <body>
 <div id="pre" aria-hidden="true"><span class="disp">__NAME__<b id="pct">__NAME__</b></span></div>
-<div id="cur" aria-hidden="true"><span>Play</span></div>
 
 <header><div>
   <a class="disp nm" href="#top">__NAME__</a>
@@ -245,7 +256,7 @@ body:has(.pv.open) #cur{display:none}
 </main>
 
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Video player">
-  <div class="top"><span id="pvt"></span><button id="pvx">Close</button></div>
+  <div class="top"><span id="pvt"></span><a class="slow" id="slow" target="_blank" rel="noopener">Open on Google Drive</a><button id="pvx">Close</button></div>
   <div class="box" id="pvb"></div>
 </div>
 

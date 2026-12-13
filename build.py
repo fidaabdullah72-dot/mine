@@ -67,7 +67,7 @@ INFO = {w[2]: w for w in FEATURED + WORK}
 def pic(p, sizes, lazy=True, extra=""):
     # The browser picks a size by screen; hovering or opening a card loads the 4K file
     wide = p in WIDE
-    f, (a, b, c), (w, h) = (p + "w", (1280, 1920, 3840), (1920, 1080)) if wide else (p, (720, 1080, 2160), (1080, 1920))
+    f, (a, b, c), (w, h) = (p + "g", (1280, 1920, 3212), (3212, 1606)) if wide else (p, (720, 1080, 2160), (1080, 1920))
     return (f'<img src="posters/{f}-720.jpg" srcset="posters/{f}-720.jpg {a}w, posters/{f}-1080.jpg {b}w, posters/{f}-4k.jpg {c}w" sizes="{sizes}" '
             f'data-hi="posters/{f}-4k.jpg" width="{w}" height="{h}" alt=""{' loading="lazy"' if lazy else ""} decoding="async"{extra}>')
 
@@ -78,7 +78,7 @@ def data(w):
 
 
 def phone(inner):
-    return f'<span class="bz"><span class="m">{inner}</span><i class="nt"></i></span>'
+    return f'<span class="bz"><span class="m">{inner}</span><i class="nt"></i><i class="pb"></i></span>'
 
 
 def hero_phone(names, cls):
@@ -98,9 +98,9 @@ def panel(w):
 
 def card(w):
     wide = w[2] in WIDE
-    size = "(max-width:900px) 130vw, 940px" if wide else "(max-width:900px) 70vw, 340px"
+    size = "(max-width:900px) 250vw, (min-height:1000px) 1200px, 980px" if wide else "(max-width:900px) 70vw, 340px"
     return (f'<li class="cd{" wd" if wide else ""}" data-c="{w[0]}"><button class="v" {data(w)} aria-label="Play {e(w[3])}">'
-            f'<span class="m">{pic(w[2], size)}</span><span class="cap"><b>{e(w[3])}</b><span>{e(w[1])}</span></span></button></li>')
+            f'<span class="m">{pic(w[2], size)}<i class="pb"></i></span><span class="cap"><b>{e(w[3])}</b><span>{e(w[1])}</span></span></button></li>')
 
 
 def contacts():
